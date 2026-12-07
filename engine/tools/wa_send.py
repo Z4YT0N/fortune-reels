@@ -5,9 +5,10 @@ env = {}
 for l in open(r'E:/Library/01-Workspace/Fortune/fortune-next/.env.local', encoding='utf8'):
     if '=' in l and not l.startswith('#'):
         k, v = l.split('=', 1); env[k.strip()] = v.strip().strip('"').strip("'")
-SU = env.get('SUPABASE_URL') or env['NEXT_PUBLIC_SUPABASE_URL']; SR = env['SUPABASE_SERVICE_ROLE_KEY']
+SU = 'https://api.fortunecode.org'  # production (self-hosted since 2026-11-24); .env.local still names the frozen cloud project
+SR = env['SUPABASE_SERVICE_ROLE_KEY']
 def rest(path):
-    r = urllib.request.Request(SU + '/rest/v1/' + path, headers={'apikey': SR, 'Authorization': 'Bearer ' + SR})
+    r = urllib.request.Request(SU + '/rest/v1/' + path, headers={'apikey': SR, 'Authorization': 'Bearer ' + SR, 'User-Agent': 'fortunecode-reels/1.0'})
     return json.load(urllib.request.urlopen(r, timeout=30))
 key = None
 for t, col in [('app_integration_secrets', 'value'), ('app_integration_secrets', 'secret')]:
