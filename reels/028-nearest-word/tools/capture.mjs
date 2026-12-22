@@ -179,8 +179,11 @@ function connect(wsUrl, onEvent) {
     ws.onclose = () => { for (const { rej } of pending.values()) rej(new Error('DevTools connection closed')); pending.clear(); };
     ws.onopen = () => resolve({
       send: (method, params = {}) => new Promise((res, rej) => {
+        // a call on a dropped connection is never answered: fail it, or the render waits for ever and keeps its slot
+        if (ws.readyState !== 1) { rej(new Error('DevTools connection closed')); return; }
         const mid = ++id;
-        pending.set(mid, { res, rej });
+        const late = setTimeout(() => { pending.delete(mid); rej(new Error(`no DevTools answer in 180 s: ${method}`)); }, 180000);
+        pending.set(mid, { res: (v) => { clearTimeout(late); res(v); }, rej: (e) => { clearTimeout(late); rej(e); } });
         ws.send(JSON.stringify({ id: mid, method, params }));
       }),
       close: () => ws.close(),
@@ -470,7 +473,8 @@ async function evalMode() {
 // IPC worker for tools/render.mjs: {job:{id, f0, f1, out}} → {done:{id, captures, secs}} | {failed:{id, error}}
 async function worker() {
   const opts = { slots: num('sub', 16), scale: num('scale', 1), shutter: num('shutter', 0.5), crf: num('crf', 8), log: false };
-  const { c, close } = await openPage({ query: queryOf(), label: `w${flags.slot ?? 0}-${process.pid}` });
+  const label = `w${flags.slot ?? 0}-${process.pid}`;
+  let { c, close } = await openPage({ query: queryOf(), label });
   process.on('message', async (m) => {
     if (m.quit) { await close(); process.exit(0); }
     if (!m.job) return;
@@ -478,6 +482,9 @@ async function worker() {
       const r = await renderRange(c, m.job.f0, m.job.f1, m.job.out, opts);
       process.send({ done: { id: m.job.id, ...r } });
     } catch (e) {
+      // the page may be gone: the next chunk gets a fresh browser, not the dead connection
+      await close().catch(() => {});
+      try { ({ c, close } = await openPage({ query: queryOf(), label })); } catch (e2) { console.error(String(e2.stack || e2)); process.exit(1); }
       process.send({ failed: { id: m.job.id, error: String(e.stack || e) } });
     }
   });

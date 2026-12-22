@@ -113,7 +113,7 @@ if (todo.length) {
           console.error(`chunk ${m.failed.id} failed:\n${m.failed.error}`);
           const k = (retries.get(m.failed.id) || 0) + 1;
           retries.set(m.failed.id, k);
-          if (k <= 1) queue.push(w.job); else failedHard = new Error(`chunk ${m.failed.id} failed twice`);
+          if (k <= 3) queue.push(w.job); else failedHard = new Error(`chunk ${m.failed.id} failed four times`);
           give(w);
         }
       });
@@ -122,7 +122,7 @@ if (todo.length) {
         if (code && w.job && !failedHard && finished < todo.length) {
           const k = (retries.get(w.job.id) || 0) + 1;
           retries.set(w.job.id, k);
-          if (k <= 1) queue.push(w.job); else failedHard = new Error(`worker died twice on chunk ${w.job.id}`);
+          if (k <= 3) queue.push(w.job); else failedHard = new Error(`worker died four times on chunk ${w.job.id}`);
         }
         if (active === 0) {
           if (failedHard) reject(failedHard);
