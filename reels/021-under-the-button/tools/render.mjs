@@ -149,7 +149,7 @@ await run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', li
 const hasAudio = fs.existsSync(audioPath);
 if (!hasAudio) console.warn(`WARNING: no score at ${path.relative(ROOT, audioPath)} — the video is silent. Run: node audio/score.mjs${lang ? ` --lang ${lang}` : ''}`);
 // light temporal grain kills banding in gradients; even dimensions for 4:2:0
-const vf = `${grain > 0 ? `noise=c0s=${grain}:c0f=t,` : ''}scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p`;
+const vf = `${grain > 0 ? `noise=c0s=${grain}:c0f=t,` : ''}scale=trunc(iw/2)*2:trunc(ih/2)*2:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv`; // the chunks are BT.601; phones read HD as BT.709 and the brand green turns dark
 // the audio is encoded and measured on its own (tools/aac.mjs), then copied in as is
 const encode = async (file, c, abr, extra = []) => {
   const aac = path.join(cacheDir, `score-${abr}.m4a`);
@@ -158,7 +158,7 @@ const encode = async (file, c, abr, extra = []) => {
   const part = file.replace(/\.mp4$/, '.partial.mp4');
   await run('ffmpeg', ['-v', 'error', '-y', '-i', joined, ...(sound ? ['-i', aac] : []),
     '-filter_complex', `[0:v]${vf}[v]`, '-map', '[v]', ...(sound ? ['-map', '1:a', '-c:a', 'copy'] : []),
-    '-c:v', 'libx264', '-preset', draft ? 'veryfast' : 'slow', '-crf', String(c), '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+    '-c:v', 'libx264', '-preset', draft ? 'veryfast' : 'slow', '-crf', String(c), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-r', String(FPS), '-t', String(DURATION), '-movflags', '+faststart', ...extra, part], path.basename(file));
   try { fs.renameSync(part, file); } catch (e) {
     throw new Error(`the new ${path.basename(file)} is at ${path.relative(ROOT, part)}: the old one could not be replaced (${e.code || e.message} — open in a player?)`);
