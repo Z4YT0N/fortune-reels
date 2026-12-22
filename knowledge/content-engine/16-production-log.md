@@ -2,6 +2,14 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-22 · SaaS-style motion, first piece («طلب الفجر»)
+- **Why:** the owner rejected three samples (site showcase, before/after, meme hook) and asked for clean SaaS-style motion with new moves, strong VFX and SFX.
+- **Piece:** 24 s, 1080x1920, 30 fps, no cuts. The last zero of ٣:٠٠ (a dot in Arabic) becomes every object in the story. Source: `reels/019-saas-dawn-order/`.
+- **Desktop:** `Desktop/reel-saas-2026-12-22/` (master, web copy, cover, caption). Sent on WhatsApp as media and document. Not published.
+- **Checks:** engine QA has no failures, -14.1 LUFS, true peak -1.2 dBTP. The sound was measured, not heard: it needs his ear.
+- **Trap found:** `background-clip: text` cuts the dots of a final «ي» when the box is shorter than .52em under the baseline. In a flex row, stretch shrinks the box again, so set `align-items: flex-start`.
+- **Verdict:** pending.
+
 ## Batch 1: first 10 days of the November plan (Nov 7–16), made 2026-11-07
 - **Desktop:** `C:/Users/Mahmoud/Desktop/first10/`. The Nov 7 reel is at `Desktop/reel-nov07-gallery-showreel.mp4`.
 - **Drive:** https://drive.google.com/drive/folders/1o3iKpIWsJCsyVYqkS0DqbxC6IcDWzvtY (uploaded 2026-11-08).

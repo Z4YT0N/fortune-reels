@@ -56,3 +56,7 @@ assets/voice-samples-2026-11/
 
 # third-party clone, restored from vendor/google-flow-mcp-patches (see SETUP.md)
 vendor/google-flow-mcp/
+
+# code-driven films (reels/019 onwards): output and cache
+reels/*/out/
+reels/*/.cache/

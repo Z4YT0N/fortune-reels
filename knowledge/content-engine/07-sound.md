@@ -29,3 +29,6 @@ Contents by family:
 - Plan risers and hits from the script: a riser (about -10 dB) peaks on the payoff, and a hit lands on the realisation line.
 - Music: the drop lands on the strongest line. The music runs 2-4 s after the last line. End on a line that loops back to the hook.
 - Second pass still to study (transcripts were blocked): Logan Smith, Learn By Leo, 2× Kallaway, Herman Huang, "why reels die" ×2, Inside The Edit (B-roll), and Modern Millie's "20 reels in 1 hour" (https://www.youtube.com/watch?v=1FfxkrCoTOw). The list is in 01-editing-retention.md. Use the yt-dlp audio + ElevenLabs STT method.
+
+## Indexed sound library (2026-12-22)
+`assets/sfx-library/index.json` lists 1,455 sounds from 6 packs with length, sync point, level and licence. Rebuild with `python -I engine/tools/sfx_index.py`; search with `... find <words>`. New CC0 packs: `sfx-kit` (320 WAV, wyzowl) and `uisfx` (936 MP3, romainsimon). Place the sync point, not the start of the file, on the visual hit.

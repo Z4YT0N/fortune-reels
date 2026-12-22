@@ -112,3 +112,6 @@ Vet any repo before running it (global rule: hooks, postinstall, tasks.json, obf
 - Code lives in the vendored repo `vendor/google-flow-mcp` (commit "Add flow_upload_images and flow_agent_generate…").
 - **Fixed:** agent-mode detection (the hidden Settings trigger) and a fallback that reads the quote from the page when the stream body can't be read.
 - **Still broken:** the old manual-composer tools `flow_generate_image` / `flow_generate_video` (Flow hid the settings trigger).
+
+## Motion vault (2026-12-22)
+`E:/Library/01-Workspace/Fortune/motion-vault/` holds 11 open-source motion repos, shader packs and 13 reference films with frame sheets. Installed as skills: `motion-graphics` (Mort1d, MIT) and `open-mograph` (MIT). What to use for what: the table in `references/saas-motion.md`.

@@ -117,3 +117,6 @@ Sources: Ben Marriott, Mapal, ilkin, Motion Caddy, Curious Refuge. These are the
    Look at a sheet on paper colour before use. Glass objects keep a slight green tint inside.
 3. **Animate** as stop-motion: pose swaps (wait → frustrated → happy) instead of generated video. Pieces and camera stepped at 12 fps with seeded boil, drop-ins back.out(1.6), 3 drop shadows via CSS `filter: drop-shadow(...)` ×3 on the PNG, plus a contact-shadow ellipse.
 4. **Real footage goes in prints** (white mat + tape), never full-screen: Mixkit direct MP4s `https://assets.mixkit.co/videos/<id>/<id>-720.mp4`. Mixkit search pages need `curl -L`. Pexels is blocked by Cloudflare for headless browsers.
+
+## SaaS-style motion (default since 2026-12-22)
+The owner rejected the site-showcase and meme-hook samples and asked for clean SaaS-style motion with new moves. Method, numbers and traps: the skill's `references/saas-motion.md`. Example: `reels/019-saas-dawn-order/`.
