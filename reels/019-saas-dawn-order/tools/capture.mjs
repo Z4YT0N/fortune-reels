@@ -146,6 +146,7 @@ async function launch(label) {
   if (process.platform === 'linux') args.push('--disable-dev-shm-usage', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []));
   args.push('about:blank');
   const proc = spawn(exe, args, { stdio: 'ignore' });
+  process.on('exit', () => { try { proc.kill(); } catch { /* gone */ } }); // a failed page must not leave its browser behind
   let exited = null;
   proc.on('error', (e) => { exited = `error ${e.code || e.message}`; });
   proc.on('exit', (code) => { exited = code ?? 'signal'; });
@@ -489,6 +490,6 @@ if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.
     console.log('times are seconds (7.5) or beats of js/timeline.mjs with a b suffix (15b): still 15b 15.5b · sheet 0b 32b 24');
     process.exitCode = mode && !flags.help ? 1 : 0;
   } else {
-    try { await MODES[mode](); } catch (e) { console.error(String(e.stack || e)); process.exitCode = 1; if (mode === 'worker') process.exit(1); }
+    try { await MODES[mode](); } catch (e) { console.error(String(e.stack || e)); process.exitCode = 1; if (mode === 'worker') process.exit(1); setTimeout(() => process.exit(1), 500); } // the server and browser would keep a failed job alive, and its slot taken
   }
 }
