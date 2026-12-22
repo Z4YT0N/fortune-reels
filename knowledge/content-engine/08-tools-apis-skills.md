@@ -116,5 +116,8 @@ Vet any repo before running it (global rule: hooks, postinstall, tasks.json, obf
 ## Motion vault (2026-12-22)
 `E:/Library/01-Workspace/Fortune/motion-vault/` holds 11 open-source motion repos, shader packs and 13 reference films with frame sheets. Installed as skills: `motion-graphics` (Mort1d, MIT) and `open-mograph` (MIT). What to use for what: the table in `references/saas-motion.md`.
 
+## Stacked interface sheets in 3D (2026-12-22)
+`reels/021-under-the-button/js/space.js`: a camera, extruded shapes on canvas and DOM text on the same planes. It renders at the normal speed of the 019 engine. Notes are in `references/saas-motion.md`.
+
 ## Path-traced 3D without Blender (2026-12-22)
 `reels/020-nuqta/js/gl.js` renders glossy ceramic lines, glowing dots and extruded Arabic words in headless Brave on the RTX 3060. A full-size frame takes about 1.5 to 2.4 s at 96 samples, and a preview of the whole film takes about a minute. Use it when a film needs real light on simple shapes. For detailed models, use Blender.

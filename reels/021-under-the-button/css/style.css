@@ -1,0 +1,38 @@
+/* FortuneCode tokens (knowledge/brands/fortune.json). One accent. Motion is written per frame from js/scenes/film.js. */
+:root {
+  --night: #121416;
+  --day: #f0f1f2;
+  --green: #00db33;
+  --ink: #121416;
+  --grey: #6d7478;
+  --ui: 'Plex', sans-serif;
+  --mono: 'Mono', monospace;
+}
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+#stage { position: relative; overflow: hidden; background: var(--day); color: var(--ink); font-family: var(--ui); }
+#debug { position: fixed; left: 10px; bottom: 8px; font: 600 20px/1 monospace; color: #0f0; z-index: 99; display: none; }
+body.debug #debug { display: block; }
+.scene, .layer, .abs { position: absolute; inset: 0; }
+svg { overflow: visible; display: block; }
+canvas { position: absolute; left: 0; top: 0; display: block; }
+
+.world { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.world.night { background: var(--night); color: var(--day); }
+.world.day { background: var(--day); color: var(--ink); }
+
+/* anything that lies on a sheet: placed by a matrix from js/space.js */
+.on { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; }
+.label { font: 700 158px/230px var(--ui); height: 230px; direction: rtl; }
+.code { font: 500 43px/84px var(--mono); height: 84px; direction: ltr; }
+
+/* headlines: words that rise from behind a sheet */
+.head { position: absolute; left: 0; top: 0; width: 1080px; direction: rtl; display: flex; justify-content: center; align-items: flex-start; white-space: nowrap; }
+.head span { display: inline-block; font-weight: 700; line-height: 1.36; padding: 0 .11em .2em; transform-origin: 50% .68em; -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* the counter */
+.count { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.count > * { position: absolute; display: grid; place-items: center; font: 700 430px/1 var(--ui); height: 470px; top: -235px; white-space: nowrap; }
+.count > .w { font: 600 150px/1.3 var(--ui); height: auto; top: 0; left: 0; display: block; }
+
+.end { position: absolute; left: 0; top: 0; white-space: nowrap; }

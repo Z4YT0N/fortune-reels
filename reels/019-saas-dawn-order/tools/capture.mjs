@@ -238,7 +238,8 @@ async function openPage({ query = '', label = `${mode}-${process.pid}`, page = '
     srv.close();
     await Promise.race([new Promise((r) => proc.once('exit', r)), sleep(3000)]);
     try { proc.kill(); } catch { /* gone */ }
-    if (!flags['keep-profile']) fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // the browser can hold its profile for a moment after it exits: a leftover folder must not fail the job
+    try { if (!flags['keep-profile']) fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* next run clears it */ }
   };
   return { c, close, errors };
 }

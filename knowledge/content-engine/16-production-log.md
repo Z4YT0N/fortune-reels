@@ -2,12 +2,19 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-22 · «تحت الزر», no selling, back in the look of 019
+- **Owner:** on 020, «حلو اوي اوي بس مش زي الاولاني خالص وملوش اي علاقة بفورتشن كود». So: the 019 look, a subject from our own work, still no selling.
+- **Piece:** 23.5 s, 1080x1920, 30 fps, no cuts. A green dot hits «اطلب», time stops, the button opens into four sheets (lock, fingerprint, code, data), the dot falls through them and shoots back up. Then the same trip runs at its real speed, 0.80 s. The dot draws the clover and writes «أنت تشوف الزر. وإحنا نبني اللي تحته.» No offer, price, phone, link or call to action. Source: `reels/021-under-the-button/`.
+- **How:** the 019 engine plus a small 3D space for stacked interface sheets (`js/space.js`). No AI video, no credits.
+- **Desktop:** `Desktop/reel-under-the-button-2026-12-22/`. Sent to the owner only. Not published.
+- **Verdict:** pending.
+
 ## 2026-12-22 · «النقطة», a piece with no selling at all
 - **Owner:** «عاوز اعمل حاجة تانيه مفهاش بيع خالص وتكون اقوي من دي كمان» (right after 019 «طلب الفجر»).
 - **Piece:** 26.4 s, 1080x1920, 30 fps, seamless loop. بيت, بنت, نبت and ثبت are one line in IBM Plex Sans Arabic; only the dots differ. The line never changes, the green dots move, and each word becomes the thing it names. Ends on «الفرق نقطة.». No logo, phone, link or call to action. Source: `reels/020-nuqta/`.
 - **How:** our own path tracer in WebGL2 (`js/gl.js`), so the light, the reflections and the motion blur are computed, not drawn. No AI video, no credits.
 - **Desktop:** `Desktop/reel-nuqta-2026-12-22/`. Sent to the owner only. Not published.
-- **Verdict:** pending.
+- **Verdict (2026-12-22):** «حلو اوي اوي بس مش زي الاولاني خالص وملوش اي علاقة بفورتشن كود». He likes the craft, but it left the look of 019 and says nothing about FortuneCode. Do not use it as the pattern for brand pieces.
 
 ## 2026-12-22 · SaaS-style motion, first piece («طلب الفجر»)
 - **Why:** the owner rejected three samples (site showcase, before/after, meme hook) and asked for clean SaaS-style motion with new moves, strong VFX and SFX.

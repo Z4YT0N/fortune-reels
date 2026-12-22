@@ -1,0 +1,6 @@
+/* IBM Plex Sans Arabic for everything on screen (FortuneCode rules.md section 5). */
+@font-face { font-family: 'Plex'; font-style: normal; font-weight: 400; src: url(../assets/fonts/IBMPlexSansArabic-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Plex'; font-style: normal; font-weight: 500; src: url(../assets/fonts/IBMPlexSansArabic-Medium.ttf) format('truetype'); }
+@font-face { font-family: 'Plex'; font-style: normal; font-weight: 600; src: url(../assets/fonts/IBMPlexSansArabic-SemiBold.ttf) format('truetype'); }
+@font-face { font-family: 'Plex'; font-style: normal; font-weight: 700; src: url(../assets/fonts/IBMPlexSansArabic-Bold.ttf) format('truetype'); }
+@font-face { font-family: 'Mono'; font-style: normal; font-weight: 500; src: url(../assets/fonts/IBMPlexMono-Medium.ttf) format('truetype'); }
