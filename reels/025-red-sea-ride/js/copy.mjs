@@ -1,0 +1,30 @@
+// Every word on screen. Light Gulf Arabic. No offer, price, phone, link or call to action.
+export const BRAND = 'FortuneCode';
+export const SLUG = 'fc-red-sea-ride';
+export const WORDS = {
+  up1: 'رسالتك ما تطلع',
+  up2: 'للفضاء.',
+  down: 'تنزل',
+  under: 'تحت البحر.',
+  hair: 'هذي شعرة.',
+  road: 'وهذا طريقها.',
+  who: 'ومين يقطعه؟',
+  shark: 'القرش؟',
+  innocent: 'بريء.',
+  this1: 'هذي',
+  this2: 'اللي تقطعه.',
+  arrived1: 'وصلت',
+  arrived2: 'مرسيليا.',
+  howlong1: 'كم ثانية',
+  howlong2: 'أخذت؟',
+  blink: 'ارمش.',
+  went: 'راحت',
+  came: 'ورجعت.',
+  jeddah: 'جدة',
+  marseille: 'مرسيليا',
+  scale: 'رسم توضيحي، والأعماق مكبّرة',
+  egypt: 'عبر مصر',
+  km2: '2000 كم',
+  km3: '3000 كم',
+  km4: '4000 كم',
+};

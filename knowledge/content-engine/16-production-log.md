@@ -7,6 +7,7 @@ Add a row for each finished piece. Newest batch at the top.
 - **How:** ten Opus agents, each on one territory: research, script, picture, sound, render. Brief and trend data: `motion-vault/viral-2026-12-22/`. I reviewed drafts and finals. No AI video.
 - **Desktop:** `Desktop/ten-viral-reels-2026-12-22/`. Sent to the owner only. Not published. Verdicts: pending.
 - **028 «الأقرب، مو الأصح»** (`reels/028-nearest-word/`, 25 s, voice): three quick questions, then «وش تشرب البقرة؟». The viewer says «حليب», and that is how an AI makes its mistakes: the nearest word, not the right one. Words are made of 7,000 threads of light. QA clean, web copy −14.6 LUFS. Accent not verified.
+- **025 «رسالتك ما تطلع للفضاء»** (`reels/025-red-sea-ride/`, 25.8 s, voice): one unbroken shot, the camera is the message. It falls from the satellite into the Red Sea at Jeddah, rides inside the cable over real NOAA relief, clears the shark, blames the anchor, crosses Egypt and lands in Marseille. Then «ارمش.»: the picture blinks and the light has already been there and back. −14.0 LUFS. Weak: the Mediterranean race is dense; the voice is only 4 to 5 dB above three hits; accent not verified.
 
 ## 2026-12-22 · «تحت الزر», no selling, back in the look of 019
 - **Owner:** on 020, «حلو اوي اوي بس مش زي الاولاني خالص وملوش اي علاقة بفورتشن كود». So: the 019 look, a subject from our own work, still no selling.

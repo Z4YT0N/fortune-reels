@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>fc-red-sea-ride</title>
+<style>
+  @font-face { font-family: 'Plex Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Bold.ttf'); font-weight: 700; }
+  html, body { margin: 0; background: #121416; }
+  canvas { display: block; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+  // The page exposes shoot(frame, samples, id): draw on the GPU, read back, post the raw pixels to tools/render.mjs.
+  // __render / __ready / __lint keep the shared QA tools working.
+  import { FPS, W, H } from './js/timeline.mjs';
+  import { loadRelief } from './js/route.mjs';
+  import { createRenderer } from './js/gl.js';
+  const q = new URLSearchParams(location.search); const c = document.getElementById('c'); c.width = Number(q.get('w') || W); c.height = Number(q.get('h') || H);
+  window.__lint = []; const get = async (p) => (await fetch(p)).arrayBuffer(); const img = async (p, w, h) => { const i = new Image(w, h); i.src = p; await i.decode(); return i; };
+  try {
+    await document.fonts.load('700 64px "Plex Arabic"', 'رسالتك');
+    const r = await createRenderer(c, await loadRelief(get), { mark: await img('assets/logo/mark.svg', 1024, 970), word: await img('assets/logo/logo-black.svg', 2048, 416) });
+    window.__render = (t, f = Math.round(t * FPS)) => { r.frame(f, 6); r.show(); };
+    window.shoot = async (f, spp, id) => { const t0 = performance.now(); r.frame(f, spp); await fetch(`/?id=${id}`, { method: 'POST', body: r.read() }); return Math.round(performance.now() - t0); };
+    window.__ready = true;
+  } catch (e) { window.__fail = String(e.stack || e); }
+</script>
