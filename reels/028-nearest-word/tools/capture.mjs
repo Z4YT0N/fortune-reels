@@ -19,6 +19,8 @@
 //               --root <project dir> (default: the folder above tools/), --browser <path> (or env CHROME_PATH).
 // `worker` mode is used by tools/render.mjs (renders frame ranges on request over IPC).
 import http from 'node:http';
+import net from 'node:net';
+import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -162,9 +164,60 @@ async function launch(label) {
   throw new Error('browser did not open its DevTools port within 20 s');
 }
 
+/**
+ * WebSocket client for the local DevTools port, without compression. Node's own WebSocket (undici) closes the
+ * connection when one compressed message is over 4 MB, and the PNG of a noisy 1080×1920 frame is larger than that.
+ */
+class DevToolsSocket {
+  constructor(url) {
+    this.readyState = 0;
+    const u = new URL(url);
+    let chunks = []; let have = 0; let need = 0; let up = false; let parts = [];
+    const s = this.s = net.connect(Number(u.port), u.hostname, () => s.write(
+      `GET ${u.pathname}${u.search} HTTP/1.1\r\nHost: ${u.host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n`
+      + `Sec-WebSocket-Key: ${randomBytes(16).toString('base64')}\r\nSec-WebSocket-Version: 13\r\n\r\n`));
+    s.setNoDelay(true);
+    s.on('data', (d) => {
+      chunks.push(d); have += d.length;
+      if (have < need) return; // a large message: join its pieces once, when all of it is here
+      let b = chunks.length === 1 ? chunks[0] : Buffer.concat(chunks); need = 0;
+      if (!up) {
+        const end = b.indexOf('\r\n\r\n');
+        if (end >= 0) {
+          if (!b.subarray(0, end).toString('latin1').startsWith('HTTP/1.1 101')) { s.destroy(new Error('DevTools refused the connection')); return; }
+          up = true; this.readyState = 1; b = b.subarray(end + 4); this.onopen?.();
+        }
+      }
+      while (up && b.length >= 2) {
+        let n = b[1] & 127; let at = 2;
+        if (n === 126) { if (b.length < 4) break; n = b.readUInt16BE(2); at = 4; } else if (n === 127) { if (b.length < 10) break; n = Number(b.readBigUInt64BE(2)); at = 10; }
+        if (b.length < at + n) { need = at + n; break; }
+        const op = b[0] & 15; const fin = b[0] & 128; const body = b.subarray(at, at + n); b = b.subarray(at + n);
+        if (op === 8) { s.end(); break; }
+        if (op === 9) { this.frame(10, body); continue; }
+        if (op > 2) continue;
+        parts.push(body);
+        if (fin) { const data = (parts.length === 1 ? parts[0] : Buffer.concat(parts)).toString('utf8'); parts = []; this.onmessage?.({ data }); }
+      }
+      chunks = b.length ? [b] : []; have = b.length;
+    });
+    s.on('error', (e) => this.onerror?.(e));
+    s.on('close', () => { this.readyState = 3; this.onclose?.(); });
+  }
+  frame(op, body) {
+    const n = body.length; const mask = randomBytes(4);
+    const head = n < 126 ? Buffer.from([128 | op, 128 | n]) : n < 65536 ? Buffer.from([128 | op, 254, n >> 8, n & 255]) : Buffer.alloc(10);
+    if (n >= 65536) { head[0] = 128 | op; head[1] = 255; head.writeBigUInt64BE(BigInt(n), 2); }
+    const out = Buffer.from(body); for (let i = 0; i < n; i++) out[i] ^= mask[i & 3];
+    this.s.write(Buffer.concat([head, mask, out]));
+  }
+  send(text) { this.frame(1, Buffer.from(text, 'utf8')); }
+  close() { if (this.readyState < 2) { this.readyState = 2; this.frame(8, Buffer.alloc(0)); this.s.end(); } }
+}
+
 function connect(wsUrl, onEvent) {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
+    const ws = new DevToolsSocket(wsUrl);
     let id = 0;
     const pending = new Map();
     ws.onmessage = (ev) => {
