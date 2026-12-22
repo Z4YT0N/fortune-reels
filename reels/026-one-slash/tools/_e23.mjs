@@ -1,0 +1,2 @@
+import { ed } from './_ed.mjs';
+ed('REVIEW.md', [['(3 to 4 s, 11.9 to 14.4 s, 15.9 to 17.5 s, 19.4 to 20.6 s)', '(3 to 4 s, 5 to 14.4 s, 15.9 to 17.5 s, 19.4 to 20.6 s)'], ['| Bright single dots at 4.4 s', '| Faint level bands at 7 s, found in the first chunks of the full render (17th overtone of the rows) | Finer choice of the shift and 96 drawings a frame while the story is written. All chunks rendered again |\n| Bright single dots at 4.4 s']]);
