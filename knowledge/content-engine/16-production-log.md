@@ -2,6 +2,13 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-22 · «النقطة», a piece with no selling at all
+- **Owner:** «عاوز اعمل حاجة تانيه مفهاش بيع خالص وتكون اقوي من دي كمان» (right after 019 «طلب الفجر»).
+- **Piece:** 26.4 s, 1080x1920, 30 fps, seamless loop. بيت, بنت, نبت and ثبت are one line in IBM Plex Sans Arabic; only the dots differ. The line never changes, the green dots move, and each word becomes the thing it names. Ends on «الفرق نقطة.». No logo, phone, link or call to action. Source: `reels/020-nuqta/`.
+- **How:** our own path tracer in WebGL2 (`js/gl.js`), so the light, the reflections and the motion blur are computed, not drawn. No AI video, no credits.
+- **Desktop:** `Desktop/reel-nuqta-2026-12-22/`. Sent to the owner only. Not published.
+- **Verdict:** pending.
+
 ## 2026-12-22 · SaaS-style motion, first piece («طلب الفجر»)
 - **Why:** the owner rejected three samples (site showcase, before/after, meme hook) and asked for clean SaaS-style motion with new moves, strong VFX and SFX.
 - **Piece:** 24 s, 1080x1920, 30 fps, no cuts. The last zero of ٣:٠٠ (a dot in Arabic) becomes every object in the story. Source: `reels/019-saas-dawn-order/`.
