@@ -2,6 +2,12 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-22 · Ten viral films, ten makers (022 to 031)
+- **Owner:** «عاوز اعمل ١٠ ايجنتس كل واحد يدور علي فكره تڤايرل… وانيميشنز تكون جديدة عالعين», then «كل ايجنت يشتغل علي اوبس اكسترا هاي ويعمل بنفسه», «عادي نقلد بس بطريقتنا», «استخدم الفن لابس في الفويس اوفر لو محتاجة».
+- **How:** ten Opus agents, each on one territory: research, script, picture, sound, render. Brief and trend data: `motion-vault/viral-2026-12-22/`. I reviewed drafts and finals. No AI video.
+- **Desktop:** `Desktop/ten-viral-reels-2026-12-22/`. Sent to the owner only. Not published. Verdicts: pending.
+- **028 «الأقرب، مو الأصح»** (`reels/028-nearest-word/`, 25 s, voice): three quick questions, then «وش تشرب البقرة؟». The viewer says «حليب», and that is how an AI makes its mistakes: the nearest word, not the right one. Words are made of 7,000 threads of light. QA clean, web copy −14.6 LUFS. Accent not verified.
+
 ## 2026-12-22 · «تحت الزر», no selling, back in the look of 019
 - **Owner:** on 020, «حلو اوي اوي بس مش زي الاولاني خالص وملوش اي علاقة بفورتشن كود». So: the 019 look, a subject from our own work, still no selling.
 - **Piece:** 23.5 s, 1080x1920, 30 fps, no cuts. A green dot hits «اطلب», time stops, the button opens into four sheets (lock, fingerprint, code, data), the dot falls through them and shoots back up. Then the same trip runs at its real speed, 0.80 s. The dot draws the clover and writes «أنت تشوف الزر. وإحنا نبني اللي تحته.» No offer, price, phone, link or call to action. Source: `reels/021-under-the-button/`.
