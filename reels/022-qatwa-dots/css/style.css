@@ -1,0 +1,7 @@
+/* FortuneCode tokens (knowledge/brands/fortune.json). One accent. Everything is drawn on one canvas by js/scenes/film.js. */
+:root { --night: #121416; --day: #f0f1f2; --green: #00db33; --ui: 'Plex', sans-serif; }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: var(--night); color: var(--day); font-family: var(--ui); }
+#debug { position: fixed; left: 10px; bottom: 8px; font: 600 20px/1 monospace; color: #0f0; z-index: 99; display: none; }
+body.debug #debug { display: block; }
+canvas { position: absolute; left: 0; top: 0; display: block; }
