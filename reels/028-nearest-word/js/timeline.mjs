@@ -1,5 +1,5 @@
-// ONE timeline for picture, voice and score. 110 BPM at 30 fps: 11 beats are exactly 6 s. The voice take was locked first
-// (audio/vo/a.wav); its sentences are placed here (VO) and the picture is built on them.
+// ONE timeline for picture and score. 110 BPM at 30 fps: 11 beats are exactly 6 s. The picture was timed on a voice take
+// that was dropped on 2026-12-23 (the files stay in audio/vo); its cues did not move.
 export const W = 1080; // @param width
 export const H = 1920; // @param height
 export const FPS = 30; // @param fps
@@ -21,13 +21,6 @@ export const S = {
   lockup: [b(40.25), DURATION],
 };
 export const ENERGY = { quiz: 'mid', cow: 'low', milk: 'high', turn: 'mid', inside: 'high', completes: 'high', lockup: 'mid' };
-
-/** The voice: [when it is heard, from, to] — from and to are seconds inside audio/vo/a.wav. */
-export const VO = {
-  fast: [0.04, 0, 0.86], q1: [0.92, 1.0, 2.12], q2: [b(5.1), 2.42, 3.56], q3: [b(8.05), 3.82, 4.84], q4: [b(11), 5.12, 6.5],
-  wrong: [b(15.2), 6.6, 7.42], water: [b(16.7), 7.42, 8.96], why: [b(19.7), 9.06, 10.22], near: [b(22), 10.24, 11.4], nott: [b(24), 11.4, 12.34],
-  ai: [b(27.1), 12.36, 15.12], err: [b(32), 15.16, 16.1], lie: [b(33.75), 16.1, 16.98], just: [b(35.5), 16.98, 17.84],
-};
 
 export const CUE = {
   a1: b(4), q2: b(5.25), a2: b(7.25), q3: b(8.25), a3: b(10), // the frame a word is complete

@@ -30,10 +30,13 @@ Choice: **A**. It breaks a belief in the first frame, C and D fit inside it as s
 
 ## Why a voice
 
-It is an explainer ride at speed. The eye is busy with the road, so the ear carries the facts (garden hose, about 4,000 km, the net) and the screen carries the turns of the story. The film was timed on the locked take `audio/vo/b.wav`. Muted, the screen text alone tells the full story.
+It is an explainer ride at speed. The eye is busy with the road, so the ear carries the facts (garden hose, about 4,000 km, the net) and the screen carries the turns of the story. Muted, the screen text alone tells the story, except the size of the cable and the net.
 
-- Tool: `python engine/tools/say.py`, approved voice, two takes, 490 of 5,000 characters.
-- Take b, never stretched. One word («لا.») was cut out because the speech check heard «لأ», which may be an Egyptian sound. The picture says "no" there anyway: we fall.
+- The owner rejected the first voice (takes a and b) on 2026-12-23 and chose two new ones. This film uses Layan.
+- Tool: `python engine/tools/say.py ... --voice layan`, 1,874 of 5,000 characters used in all.
+- The picture was already locked, so each sentence was cut out and laid on its picture. Nothing is stretched. Layan speaks more slowly than the first voice, so the text went from 42 words to 36.
+- Changed: «لا.» is out (the picture falls there anyway). «تدخل كيبل» became «في كيبل», «وتمشي» became «تمشي». «حوالي أربعة آلاف كيلو» and «وكم أخذت؟» are out, because the screen already shows both. «قبل ما تفتح عينك.» now comes after «راحت» and «ورجعت.», so the voice ends the sentence that the screen began.
+- Four takes are used: most lines from layan-f, the first line from layan-a, the Red Sea line from layan-e (it ends like an answer), the cable line from layan-d (the speech check heard «قد» correctly there).
 - The accent is **not verified**. The maker cannot hear. The owner has to listen.
 
 ## Beat by beat
@@ -41,27 +44,27 @@ It is an explainer ride at speed. The eye is busy with the road, so the ear carr
 | beat | s | on screen | voice | what happens |
 |---|---|---|---|---|
 | 0 | 0.0 | رسالتك ما تطلع / للفضاء. | تحسب رسالتك تطلع للفضاء؟ | A satellite hangs over the Earth. The green light rises like a coaster, turns below the satellite and falls back. |
-| 3.5 | 1.6 | تنزل | تنزل للبحر الأحمر، من جدة. | We go over the top and drop 35,786 km. The word overtakes us and hits the water first. |
-| 7 | 3.3 | تحت البحر. | | Through its rings, off Jeddah. The words sink after us. |
-| 10 | 4.7 | | تدخل كيبل قد خرطوم الحديقة. | The road ends in a cut cable. One layer on every beat: plastic, copper, steel, glass. |
-| 14.4 | 6.8 | هذي شعرة. | وتمشي في قزاز، أنحف من شعرتك. | We step out of the fibre sideways. The huge log above it is a hair, to scale. |
-| 17 | 8.0 | وهذا طريقها. | | The green core is the road. |
+| 3.5 | 1.6 | تنزل | تنزل للبحر الأحمر. | We go over the top and drop 35,786 km. The word overtakes us and hits the water first. |
+| 7 | 3.3 | تحت البحر. | من جدة. | Through its rings, off Jeddah. The words sink after us. |
+| 10 | 4.7 | | في كيبل قد خرطوم الحديقة. | The road ends in a cut cable. One layer on every beat: plastic, copper, steel, glass. |
+| 14.4 | 6.8 | هذي شعرة. | تمشي في قزاز. | We step out of the fibre sideways. The huge log above it is a hair, to scale. |
+| 17 | 8.0 | وهذا طريقها. | أنحف من شعرتك. | The green core is the road. |
 | 19 | 8.9 | | | Back into the glass, through a repeater, into the open Red Sea. |
 | 22 | 10.3 | ومين يقطعه؟ | يقولون القرش يقطعه. | A note rides along: رسم توضيحي، والأعماق مكبّرة. |
 | 25 | 11.7 | القرش؟ | | The shark comes over us. |
 | 27 | 12.7 | بريء. | مظلوم. | The word turns over and the shark swims away. |
-| 29.5 | 13.8 | هذي اللي تقطعه. | مرساة سفينة، أو شبكة صيد. | A hole in the sound, then the anchor lands on our road and bends it. A net drags past. |
+| 29.5 | 13.8 | هذي اللي تقطعه. | مرساة سفينة. أو شبكة صيد. | A hole in the sound, then the anchor lands on our road and bends it. A net drags past. |
 | 33.75 | 15.8 | عبر مصر | | We jump over it and cross Egypt by land. |
-| 35 | 16.4 | 2000 كم، 3000 كم، 4000 كم | حوالي أربعة آلاف كيلو، | The race under the Mediterranean. Each number stands at its true place on the road. |
+| 35 | 16.4 | 2000 كم، 3000 كم، 4000 كم | | The race under the Mediterranean. Each number stands at its true place on the road. |
 | 39 | 18.3 | وصلت / مرسيليا. | ووصلت فرنسا. | Out of the water. The first daylight in the film. |
-| 41.7 | 19.5 | كم ثانية / أخذت؟ | وكم أخذت؟ | |
+| 41.7 | 19.5 | كم ثانية / أخذت؟ | | |
 | 43.9 | 20.6 | ارمش. | ارمش. | The picture itself closes its eye. |
 | 45.5 | 21.3 | (dark) | | **The surprise.** A green streak crosses behind the lids. |
 | 46.25 | 21.7 | راحت / ورجعت. | قبل ما تفتح عينك. | The eye opens on the whole road, and the light has already been there and back. |
 | 49 | 23.0 | | | The cable leaves the map and draws the FortuneCode mark. |
 | 52 | 24.4 | FortuneCode | | Lockup. |
 
-Voice: 42 words. No offer, price, phone, link or call to action.
+Voice: 36 words. No offer, price, phone, link or call to action.
 
 ## The signature move
 

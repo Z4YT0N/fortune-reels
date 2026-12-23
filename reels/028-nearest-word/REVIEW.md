@@ -47,8 +47,32 @@ Watched as 64 frames in order, from the MP4. The film reads without sound, no li
 
 One note from QA was weighed and left: "the look is dark". The brand's own black, #121416, is the background on purpose.
 
+## Round 4, 2026-12-23: the owner loved the picture and rejected the voice
+
+The picture is the same, frame for frame: the video streams were copied and their hashes compared before and after. Only the sound is new.
+
+| Seen (measured, not heard) | Changed |
+|---|---|
+| Without the voice the old score was a row of holes | Written again. A Gulf hand-drum groove (3-3-2) from the first frame, a ticking clock under the cow question, one recorded hit on every visible move. The silences that stay belong to the picture: before «حليب», before the dive, before «يكمّل.» |
+| The new groove was too close to 019 and 021 (up to 0.84, limit 0.75) | Another rhythm and other colours: 0.73. |
+| Whole groups of sounds were 15 to 20 dB too quiet | A wrong filter name in the score. Fixed. |
+| Milk, the peak of the plan, was quieter than the cow question once the voice was in | More under the milk hit. It is now louder than everything before it. |
+| 192 kbit/s AAC overshot, so the encoder had to be turned down by up to 0.6 dB | 256 kbit/s: no loss. |
+
+| Check | With Layan | Without a voice |
+|---|---|---|
+| Web file | −14.1 LUFS, −1.1 dBTP, 14.4 MB | −14.2 LUFS, −1.3 dBTP, 14.4 MB |
+| Master | −14.1 LUFS, −1.2 dBTP, 106.6 MB | not made |
+| `tools/audio-check.mjs` | No failures, no warnings. Nearest film by sound 0.63 | No failures, no warnings. Nearest film by sound 0.73 |
+| Voice over everything else | 8.0 to 9.9 dB in every sentence | |
+| Cuts in the take | All 14 in silence (−61 dB or less), fades of 15 and 20 ms. No clicks found. | |
+
+The master file has no colour tags; the web files have BT.709. Upload the web file.
+
 ## Weak points that stay
 
 1. The first question holds for two seconds with a small move only. The viewer needs that time to answer, but it is the quietest second of the picture.
 2. During the dive (about 14.5 to 15.2 s) the words lie on top of each other and cannot be read. It is a passage, not a message, but it is busy.
-3. The accent of the voice was not checked by a person. Speech-to-text only confirms the words.
+3. Nobody has listened yet. The accent and the taste of the sound are for the owner; speech-to-text only confirms the words.
+4. «ليش قلت حليب؟ لأنها الأقرب، مو الأصح» is three sentences in three seconds, with gaps of 0.2 to 0.4 s. It is the tightest place in the voiced version.
+5. The voice-free sound is close to the limit against film 019 (0.73 of 0.75).

@@ -80,3 +80,47 @@ Checked on the delivered files, first and last frame included.
 - The first full renders stopped. Cause: Node's WebSocket drops a compressed message over 4 MB, and the rewind frames are larger. The socket in `tools/capture.mjs` was replaced. The last run finished without a failed chunk.
 
 Known weak points: the bottoms of the bars in the hook end at y 1512, below the safe line at 1440 (all words are inside). The accent is not verified until the owner listens.
+
+## Round 5: the voice is out (23 December 2026)
+
+The owner praised the picture and rejected the voice. Only the sound changed. This round replaces the sound notes of the rounds above, the "dynamics" and "accent" notes under "Final file" included.
+
+| Before | Now |
+|---|---|
+| Every part ducked 8 to 13 dB under seven sentences | No ducking for a voice. All parts play at their full level |
+| The first 2.7 beats were a voice over an almost empty room | A low kick and 808 pulse, a ticking line, a shaker and the creaking wood run from the first frame |
+| Beats 4 to 8 were thin | The groove builds there, and each of the three hook lines lands with its own hit |
+| The strings were filtered dark while the voice told the story | The filter is open |
+| Hits followed the words of the voice | One hit for each line the field writes, on the half beat its last row lies down (read from a strip of the film): beats 9, 10, 11, 12.5 (the slash), 14, 15.5, 17, 18.5 («خطير»). Measured attacks are within 10 ms |
+| The giant stood in near silence under a sentence | Heart, creaks, one note that doubles its speed, a cluster that opens |
+| The slam was let go early for «ما سلم» | It rings to the rewind |
+| Home and the lone mark were almost empty | A light D major groove, then a single line of notes with the heart |
+
+Kept: the holes that belong to the picture, before the first touch, before the slam and before the rewind. In the first version of this round the hole before the slam was full (-10.7 dBFS), because the slam's own run-up played inside it. The run-up is now cut, and the hole sits at -30 dBFS.
+
+Measured on the delivered files: web -14.2 LUFS and -1.4 dBTP, master -14.1 LUFS and -1.4 dBTP. The slam is 3 LU louder than any other beat, its own tail aside. Sound check: no failures and no warnings. The video streams are bit for bit the ones that were there (same MD5, 820 frames, web copy BT.709).
+
+Read again without a voice, on stills every half beat:
+
+- Clear from the picture and the words: one mark, it frightened Google, 2009, on the black list by mistake, it is in every link, so the whole net became dangerous, even Google itself, everything came back after about 40 minutes.
+- Lost: why it came back. Only the voice said that the mark was taken out. Smallest fix: the first line of the home card changes from «رجع كل شي» to «شالوها ورجع كل شي». The card is on screen for about 100 frames (beats 30.5 to 35.6), so it needs a render longer than 60 frames and was not done.
+- Weaker: whose list it was. The hook names Google, and the caption says it in full.
+
+I cannot hear the mix. Levels, timing and holes are measured; the taste is not.
+
+## Round 6: a new voice, Fahad (23 December 2026)
+
+The voice-free mix of round 5 is the bed. It is unchanged, bit for bit, and stays as `out/fc-one-slash-novoice-web.mp4`. The two lost facts of round 5 are back, because the voice says them.
+
+| Found | Fixed |
+|---|---|
+| The voice stood only 2 to 5 LU above the bed, and a deeper dip hardly helped | The reverb and delay sends of each sound ignored the gain automation of their bus, so the echo stayed at full level under the voice. Fixed in this reel's `audio/synth/mix.mjs`. The same lines are in the `mix.mjs` of reels 019 to 025 and 027 to 031 |
+| He says «ما سلم», «وخلصت السالفة» and «من علامة وحدة» more quietly | Lifted 6, 4.5 and 3 dB one by one |
+| «في ألفين وتسعة» came after the number was written | Moved to 4.7 s: he says it while the field writes «٢٠٠٩» |
+| The first copy of the master lost its last frame while the sound was put in | Copied again without the cut. 820 frames |
+
+Measured: the voice is 7.9 to 10.4 LU above the bed in ten of eleven pieces, and 7.1 LU in «ما سلم», which sits on the tail of the slam. Sentences closer than 0.4 s share one dip; the music is back 0.32 s after the last word. The hits under a sentence are 13 dB lower; the first touch, the giant, the slam and the logo fall between sentences and are at full level. The slam is still the loudest moment (-8.9 LUFS momentary, the next ones are -10.9).
+
+Delivered files: web -14.1 LUFS and -1.2 dBTP, master -14.1 LUFS and -1.4 dBTP, voice-free web -14.2 LUFS and -1.4 dBTP. No failures. One warning on the voiced files, "dynamics": the voice levels the scenes. Accepted. The picture is copied, same MD5 as before.
+
+The accent and the sound are not verified until the owner listens.

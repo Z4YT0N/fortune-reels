@@ -23,18 +23,6 @@ export const CUE = {
   word: 37.6, //   the letters stand up like dominoes
   rest: 39,
 };
-// The voice: one take (audio/vo/a.wav) cut at its own silences, never stretched. [film second, from, to] in seconds.
-export const VOICE = [
-  [0.2, 0.0, 1.21], //       شايف العلامه المايله؟
-  [5.2, 1.21, 5.23], //      في ألفين وتسعه، دخلت بالغلط في قايمة قوقل للمواقع الخطيره.
-  [9.45, 5.23, 7.66], //     بس هالعلامه... موجوده في كل رابط.
-  [12.0, 7.66, 10.39], //    فصار قوقل يحذر الناس من كل المواقع!
-  [15.95, 10.39, 11.45], //  وحتى موقعه...
-  [18.1, 11.45, 12.17], //   ما سلم.
-  [19.6, 12.17, 14.48], //   بعدين شالوا العلامه، وانتهت السالفه.
-  [22.7, 14.48, 15.23], //   كل هذا...
-  [23.75, 15.23, 16.32], //  من علامه وحده.
-];
 export const S = { flat: [0, b(4.4)], swing: [b(4.4), b(8)], field: [b(8), b(21)], giant: [b(21), b(29)], rewind: [b(29), b(31.5)], home: [b(31.5), b(34.75)], lockup: [b(34.75), DURATION] };
 export const ENERGY = { flat: 'mid', swing: 'mid', field: 'high', giant: 'high', rewind: 'mid', home: 'low', lockup: 'mid' };
 export const WHIPS = [];

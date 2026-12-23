@@ -327,12 +327,12 @@ export function render(file, o = {}) {
     // per-voice sends ride the bus's own gain and ducking
     processBus(b);
     finite(b, 'after its bus effects (check the options of this bus: eq, lp / hp, automation)');
-    const g = dbToGain(b.opts.gain ?? 0);
+    const g0 = dbToGain(b.opts.gain ?? 0); const ride = b.auto.gain; // the sends follow the gain automation too, or a ducked bus leaves its reverb behind
     const env = b.duckEnv;
     const vs = b.opts.verb ?? 0; const ds = b.opts.delay ?? 0;
     const mute = b.opts.mute ? 0 : 1;
     for (let i = 0; i < n; i++) {
-      const e = env ? env[i] : 1;
+      const e = env ? env[i] : 1; const g = ride ? dbToGain(valueAt(ride, i / SR, false)) : g0;
       const l = b.L[i] * mute; const r = b.R[i] * mute;
       mixL[i] += l; mixR[i] += r;
       verbIn[0][i] += l * vs + (b.VL ? b.VL[i] * g * e * mute : 0);

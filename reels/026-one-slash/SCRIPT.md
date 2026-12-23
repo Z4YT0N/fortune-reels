@@ -30,19 +30,21 @@ I kept my own idea after the rule change of 22 December. What is borrowed is the
 
 What the film does better than a domino video: the dominoes say something. They fall into the sentence that tells the story.
 
-## The voice: yes
+## The voice: Fahad, since 23 December 2026
 
-A true story with a turn is easier to follow when someone tells it, and explainers in the trend data mostly have a voice. The voice also carries two facts that would crowd the screen: whose list it was, and that the mark was taken out. The film was designed first to work muted, and it still does.
+A true story with a turn is easier to follow when someone tells it. The voice also carries two facts that would crowd the screen: whose list it was, and that the mark was taken out. The film was designed first to work muted, and it still does.
 
-One take, `audio/vo/a.txt`, 234 of the 5,000 characters. Speech-to-text heard every word; the differences are spelling only (ه/ة, 2009, Google). The take is cut at its own silences and spread over the film. It is never stretched. The word «شرطة» is avoided on purpose: without tashkeel it also reads "police". The accent is not verified until the owner listens.
+The owner rejected the first voice (`audio/vo/a`) and picked Fahad from six samples. One take, `audio/vo/fahad1.txt`: 226 characters, 41 words, 460 of the 5,000 characters used in all. Speech-to-text heard every word; the four differences are spelling only (قايمة/قائمة, Google twice, وحدة/واحدة). The take is cut in its own silences and spread over the film (`audio/voice.mjs`). It is never stretched. The word «شرطة» is avoided on purpose: without tashkeel it also reads "police".
 
-> شايف العلامه المايله؟
-> في ألفين وتسعه، دخلت بالغلط في قايمة قوقل للمواقع الخطيره.
-> بس هالعلامه... موجوده في كل رابط.
-> فصار قوقل يحذر الناس من كل المواقع!
-> وحتى موقعه... ما سلم.
-> بعدين شالوا العلامه، وانتهت السالفه.
-> كل هذا... من علامه وحده.
+> شفت هالعلامة المايلة؟
+> في ألفين وتسعة، دخلت بالغلط في قايمة المواقع الخطيرة عند قوقل.
+> وهي أصلا موجودة في كل رابط.
+> فصار قوقل يحذرك من كل موقع!
+> وحتى موقعه هو... ما سلم.
+> بعدها شالوا العلامة، وخلصت السالفة.
+> كل هذا... من علامة وحدة.
+
+Changed from the rejected script: normal spelling; «شايف» became «شفت»; «قايمة قوقل للمواقع الخطيرة» became «قايمة المواقع الخطيرة عند قوقل»; «بس هالعلامة» became «وهي أصلا»; «يحذر الناس من كل المواقع» became «يحذرك من كل موقع»; «انتهت السالفة» became «خلصت السالفة».
 
 ## Beat by beat
 
@@ -50,17 +52,17 @@ One take, `audio/vo/a.txt`, 234 of the 5,000 characters. Speech-to-text heard ev
 
 | Seconds | Picture | On screen | Voice |
 |---|---|---|---|
-| 0.0 | A dark screen with typed characters: `/ | | | |`. The slash is green and leaning, and it is falling very slowly. The hook stands on the bars. | علامة وحدة / خوّفت قوقل / من النت كله | شايف العلامه المايله؟ |
+| 0.0 | A dark screen with typed characters: `/ | | | |`. The slash is green and leaning, and it is falling very slowly. The hook stands on the bars. | علامة وحدة / خوّفت قوقل / من النت كله | شفت هالعلامة المايلة؟ |
 | 2.0 | It touches the first bar. One click. The bars were dominoes. The words lose the floor under them and drop. | | |
 | 2.9 | The camera swings round. The line of bars is the edge of a field of about 80,000 dominoes. | small addresses on the first ones (بنكك/ جامعتك/), there for a paused frame only | |
-| 5.3 | The camera runs backwards in front of the wave. What falls turns white and is a sentence. | ٢٠٠٩ / دخلت بالغلط / القايمة السودا | في ألفين وتسعه، دخلت بالغلط… |
-| 8.0 | The wave draws one giant green mark. | `/` | بس هالعلامه… |
-| 9.6 | | موجودة في / كل رابط | موجوده في كل رابط |
-| 11.6 | The camera climbs until the whole field is in the picture. | فصار النت كله / خطير | فصار قوقل يحذر الناس من كل المواقع! |
-| 14.0 | The field narrows to one domino. Each one after it is a third bigger. The last one is a building. It is struck. It holds. | google.com/ | وحتى موقعه… |
+| 5.3 | The camera runs backwards in front of the wave. What falls turns white and is a sentence. | ٢٠٠٩ / دخلت بالغلط / القايمة السودا | في ألفين وتسعة، دخلت بالغلط… (from 4.7 s) |
+| 8.0 | The wave draws one giant green mark. | `/` | …المواقع الخطيرة عند قوقل |
+| 9.6 | | موجودة في / كل رابط | وهي أصلا موجودة في كل رابط |
+| 11.6 | The camera climbs until the whole field is in the picture. | فصار النت كله / خطير | فصار قوقل يحذرك من كل موقع! |
+| 14.0 | The field narrows to one domino. Each one after it is a third bigger. The last one is a building. It is struck. It holds. | google.com/ | وحتى موقعه هو… |
 | 16.8 | It creaks, silence, and it falls on us. On its back: | حتى قوقل / نفسه | ما سلم. |
-| 19.3 | Everything runs backwards, and the first picture comes back with other words on it. | رجع كل شي / بعد حوالي / ٤٠ دقيقة | بعدين شالوا العلامه، وانتهت السالفه. |
-| 23.2 | Bars and words go down through the floor. One mark is left. | | كل هذا… من علامه وحده. |
+| 19.3 | Everything runs backwards, and the first picture comes back with other words on it. | رجع كل شي / بعد حوالي / ٤٠ دقيقة | بعدها شالوا العلامة، وخلصت السالفة. |
+| 23.2 | Bars and words go down through the floor. One mark is left. | | كل هذا… من علامة وحدة. |
 | 24.5 | The mark curls into the FortuneCode mark. The letters stand up like dominoes. | FortuneCode | |
 
 Words on screen: 7 + 5 + 4 + 4 + 3 + 7 = 30, plus google.com and the logo.

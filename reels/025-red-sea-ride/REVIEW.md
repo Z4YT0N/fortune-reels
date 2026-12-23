@@ -42,14 +42,28 @@ The draft render waited 30 minutes for the shared render slot and was stopped. I
 | At 13.2 s the green line went under the sea bed for three frames. | A script measured the clearance along all 4,162 km and found six rocks too close to the road or above it. The road now lifts over each of them. |
 | Small green ticks stood beside the clover while it was drawn. | The mark texture no longer repeats its last row outside its own box. |
 
+## Round 5: the owner's verdict on the sound, 2026-12-23
+
+He praised the picture and rejected the voice. The picture was not touched: the video stream was copied, and its checksum is the same before and after.
+
+| Seen | Fixed |
+|---|---|
+| Without the voice the score had holes: space, the fall, the hair, the anchor and the daylight were thinned out for sentences. | One groove runs from the first frame to the logo and changes with the place. Each layer of the cable adds a layer to the beat. |
+| The bass covered the hits. | Bass down, hits up, and a short bright attack on the words that land. A script measures how far the sound rises at 38 cues. |
+| The long silence before the blink was made for one word. | The music now closes with the eyelids. The silences before the anchor and inside the blink stay. |
+| First Layan takes were too long for their places. | Shorter text, and the race under the Mediterranean has no voice at all. |
+| The old voice stood only 4 to 5 dB above the hits near 12.7, 16.4 and 21.6 s. | No word falls on those three hits: the voice comes 0.2 s after the first, and is silent at the other two. |
+
 ## Final file
 
-- `out/fc-red-sea-ride.mp4`: 1080×1920, 30 fps, 25.80 s, 85.7 MB, -14.0 LUFS, true peak -2.8 dBTP. `out/fc-red-sea-ride-web.mp4`: 14.5 MB, -14.0 LUFS, -2.6 dBTP.
-- `tools/qa.mjs` on both files: no failures. `tools/audio-check.mjs`: no failures, no warnings. Nearest sibling in sound: 031-thousand-photos at 0.72 (limit 0.75).
+- `out/fc-red-sea-ride.mp4` (voice): 1080×1920, 30 fps, 25.80 s, 85.7 MB, -14.1 LUFS, -2.2 dBTP. `out/fc-red-sea-ride-web.mp4` (voice): 14.5 MB, -14.1 LUFS, -2.2 dBTP. `out/fc-red-sea-ride-novoice-web.mp4`: 14.5 MB, -14.2 LUFS, -1.7 dBTP.
+- `tools/qa.mjs` and `tools/audio-check.mjs`: no failures, no warnings, with and without the voice. Nearest sibling in sound: 031-thousand-photos at 0.60 with the voice, 0.64 without (limit 0.75).
+- The voice is 8.1 to 9.9 dB above the music in every sentence, and 6.4 to 9.1 dB above music and hits together.
 - The first web copy came out at 21.9 MB. It is now made in two passes at a fixed budget.
 - Looked at in the finished file: first frame, last frame, 60 frames across the film, and six full-size frames in the busy parts.
 
 Still weak:
 
 1. The race across the Mediterranean (beats 34 to 39) is fast and dense. The kilometre marks are readable, the coastline round them is not.
-2. The voice sits only 4 to 5 dB above the hits at beats 27, 35 and 46; elsewhere it is about 7 to 12 dB above. The accent and the mix have been measured, not heard.
+2. Voice, accent and mix are measured, not heard. The sentences come from four takes, so a small change of tone between them is possible.
+3. In the version without the voice, nothing says that the cut circle is a cable, how big it is, or that the grey sheet at 15.2 s is a fishing net. The smallest change would be one word on screen, «كيبل.», at 5.2 to 6.6 s.

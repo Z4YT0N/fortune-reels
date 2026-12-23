@@ -1,4 +1,4 @@
-// Every word on screen. The voice (audio/vo/text-a.txt) says a little more; the film reads without it. Light Gulf Arabic (rules.md section 2). No offer, price, phone, link or call to action.
+// Every word on screen. The voice (audio/vo/text-l2.txt) says a little more; the film reads without it. Light Gulf Arabic (rules.md section 2). No offer, price, phone, link or call to action.
 export const BRAND = "FortuneCode"; // @param name
 export const SLUG = "fc-nearest-word"; // @param slug  (output file names)
 export const DEFAULT_LANG = "ar"; // @param lang

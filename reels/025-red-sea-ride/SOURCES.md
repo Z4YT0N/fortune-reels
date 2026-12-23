@@ -26,12 +26,12 @@ Limit of the claim: it is about traffic between countries. A person on a satelli
   https://www.csis.org/analysis/strategic-future-subsea-cables-egypt-case-study
 - The line in the film follows the general corridor. It is not the exact track of one operator, and no operator is named.
 
-## 3. "About four thousand kilometres" (voice), 2000 / 3000 / 4000 km marks (screen)
+## 3. About four thousand kilometres: the 2000 / 3000 / 4000 km marks (screen)
 
 - The line drawn in the film is 4,162 km long (own calculation on the 28 way points in `js/route.mjs`, sphere of 6,371 km).
 - The straight line between the two cities' airports is 3,951 km, so no cable can be much shorter.
   https://www.1flt.com/routes/oejn-lfml , https://www.airmilescalculator.com/distance/jed-to-mrs/
-- Every number passes the camera where the drawn road has that length. That is why the voice says "about".
+- Every number passes the camera where the drawn road has that length. The voice says no number.
 
 ## 4. A cable the size of a garden hose (voice)
 

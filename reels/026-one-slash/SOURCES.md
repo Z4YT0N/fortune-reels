@@ -40,7 +40,7 @@ StopBadware also softened its own text to "nearly every" listing. Google's blog,
 - The number of websites in January 2009 (185.5 million, Netcraft) has one origin only. It is not on screen and not in the voice.
 - The number of dominoes means nothing and the film does not say it does. The field is a picture of "every link", not a count and not to scale.
 - "About" is on screen next to the 40 minutes. Google's own times: the errors began between 6:27 and 6:40 a.m. and went away between 7:10 and 7:25 a.m. Pacific time.
-- No person is named. The voice says the mark "got in by mistake" and does not blame an employee.
+- No person is named. The screen and the voice say the mark "got in by mistake" («دخلت بالغلط») and does not blame an employee.
 - "Black list" («القايمة السودا») is the everyday Gulf name for such a list. Google calls it a list of sites known to install malicious software.
 - The words google.com appear as plain text, as the address that was flagged. No Google logo, colours or screen is copied.
 - Could not be opened, so not used as sources: Slashdot, eWeek, Dark Reading (403), ghacks (410), Virus Bulletin, The Guardian (404), NANOG.

@@ -1,7 +1,7 @@
 // How far the voice stands above everything else, line by line. Needs three files from the same score:
 //   node audio/score.mjs out/music.wav; ONLY=voice node audio/score.mjs out/only-voice.wav; ONLY=bed node audio/score.mjs out/only-bed.wav
 // Each file is normalised on its own, so the true gains are found by fitting voice and bed back onto the full mix.
-import { readWav } from '../audio/synth/sample.mjs'; import { loudness } from '../audio/synth/mix.mjs'; import { VOICE } from '../js/timeline.mjs';
+import { readWav } from '../audio/synth/sample.mjs'; import { loudness } from '../audio/synth/mix.mjs'; import { VOICE } from '../audio/voice.mjs';
 const [m, v, b] = ['music', 'only-voice', 'only-bed'].map((n) => readWav(`out/${n}.wav`)); const n = Math.min(m.L.length, v.L.length, b.L.length);
 let vv = 0; let bb = 0; let vb = 0; let mv = 0; let mb = 0; for (let i = 0; i < n; i += 3) { const x = v.L[i]; const y = b.L[i]; const z = m.L[i]; vv += x * x; bb += y * y; vb += x * y; mv += z * x; mb += z * y; }
 const det = vv * bb - vb * vb; const gv = (mv * bb - mb * vb) / det; const gb = (mb * vv - mv * vb) / det;

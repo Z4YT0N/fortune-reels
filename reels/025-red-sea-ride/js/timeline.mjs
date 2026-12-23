@@ -55,20 +55,21 @@ export const CUE = {
   mark: b(51.25), //   ...and has drawn the mark
   word: b(51.5),
 };
-/** The voice: take b, cut at its own pauses and laid on the grid. [film time, from, to] in seconds of audio/vo/b.wav. */
+/** The voice (Layan, chosen by the owner on 2026-12-23), cut between sentences: [film time, take, from, to, level in dB]. The race has none: the signs on the road count. */
 export const VO = [
-  [b(0.15), 0.0, 1.66], //    you think your message goes up to space?
-  [b(4), 2.32, 4.4], //       it goes down to the Red Sea, from Jeddah.
-  [b(10), 4.56, 6.4], //      it enters a cable the size of a garden hose,
-  [b(14.5), 6.5, 8.84], //    and walks in glass, thinner than your hair.
-  [b(23), 8.88, 10.4], //     they say the shark cuts it.
-  [b(27), 10.45, 11.16], //   wronged.
-  [b(29.95), 11.25, 13.64], // a ship's anchor, or a fishing net.
-  [b(35), 13.68, 15.58], //   about four thousand kilometres,
-  [b(39.2), 15.58, 16.6], //  and it reached France.
-  [b(41.6), 16.69, 17.6], //  and how long did it take?
-  [b(43.85), 17.86, 18.56], // blink.
-  [b(45.95), 18.79, 20.16], // before you open your eye.
+  [0.00, 'layan-a', 0.00, 1.82, -1.1], // you think your message goes up to space?
+  [1.94, 'layan-e', 1.92, 3.15, -1.1], // it goes down to the Red Sea.
+  [3.75, 'layan-f', 4.75, 5.34, -1.6], // from Jeddah.
+  [4.59, 'layan-d', 5.50, 7.35, -1.0], // in a cable the size of a garden hose.
+  [7.11, 'layan-f', 7.98, 8.96, 1.2], // it walks in glass.
+  [8.07, 'layan-f', 9.52, 10.62, 2.4], // thinner than your hair.
+  [10.39, 'layan-f', 11.31, 12.87, -1.3], // they say the shark cuts it.
+  [12.95, 'layan-f', 13.32, 13.94, 0.4], // wronged.
+  [14.29, 'layan-f', 14.41, 15.49, -0.4], // a ship's anchor.
+  [15.39, 'layan-f', 15.75, 16.71, 1.2], // or a fishing net.
+  [18.65, 'layan-f', 19.61, 20.77, -2.0], // and it reached France.
+  [20.70, 'layan-f', 21.44, 22.00, -3.0], // blink.
+  [22.31, 'layan-f', 22.38, 23.58, -2.2], // before you open your eye.
 ];
 export const COVERS = [b(1)];
 export const LOOP = false;
