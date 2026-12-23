@@ -1,0 +1,18 @@
+Not used. The owner rejected the voice-over on 2026-12-23. This is where take b sat on the film, from js/timeline.mjs:
+
+/** The voice, take b, cut at its own pauses: [starts at, from, to] in seconds of the film and of audio/vo/b.wav. Never stretched. */
+export const VOICE = [
+  [0.1, 0, 1.5], //         two. and three.
+  [b(2.5), 1.52, 3.75], //  turn your head to the right, and look again
+  [b(5.6), 3.79, 4.6], //   they are the same
+  [b(7.05), 4.61, 6.02], // they only made a quarter turn
+  [b(9.5), 6.02, 10.03], // and the digits on your phone, the ones we call English, are not English at all
+  [b(16.5), 10.03, 10.75], // they began in India
+  [b(18.5), 10.75, 11.71], // and the Arabs wrote them
+  [b(20.5), 11.71, 12.82], // on a board of dust
+  [b(22.5), 12.82, 14.68], // and called them dust digits
+  [b(25.2), 14.68, 16.27], // and now, wipe your phone
+  [b(30.2), 16.27, 17.0], // found them?
+  [b(31.75), 17.0, 18.96], // they are more than a thousand years old
+];
+
