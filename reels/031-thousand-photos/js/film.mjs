@@ -116,9 +116,9 @@ export function state(t) {
   const W = []; const word = (row, x, y, z, scale, ya, clip, o = {}) => { W.push({ row, x, y, z, s: scale, yaw: ya * DEG, clip, ink: 0, ...o }); };
   const top = s.phone.y + PHONE[1]; const rise = (t0, t1, h) => -h * (1 - spring(t, t0, 2.3, 0.68)) - h * sm(P(t, t1, t1 + 0.3)); const live = (a0, z0) => t >= a0 && t < z0 + 0.32;
   if (t < CUE.drop - 0.4 && t < CUE.lift + 0.6) { const kick = 0.05 * knock(t, CUE.click, 6, 0.2); word(ROW.hook1, 0, top + 1.62 + kick * 1.5, 0, 0.92, 8, [0, 1, 0, -9]); word(ROW.hook2, 0, top + 0.6 + kick, 0, 0.88, 8, [0, 1, 0, -9]); }
-  if (t > CUE.slit - 0.05 && t < CUE.drop - 0.02) { // the words come out of the slice, sideways, and go back into it before the phone lands
+  if (t > CUE.slit - 0.31 && t < CUE.drop - 0.02) { // the words come out of the slice, sideways, and go back into it before the phone lands
     const back = sm(P(t, CUE.drop - 0.36, CUE.drop - 0.05)); const q = spring(t, CUE.slit, 1.7, 0.75) * (1 - back); const q2 = spring(t, CUE.slit - 0.3, 1.7, 0.75) * (1 - back);
-    word(ROW.frac, 0, YC - 0.25, lerp(-1.9, 1.62, q), 0.86, 90, [0, 0, 1, CUT + 0.01]); word(ROW.approx, 0, YC + 1.12, lerp(-1.6, 0.98, q2), 0.62, 90, [0, 0, 1, CUT + 0.01]);
+    word(ROW.frac, 0, YC - 0.25, lerp(-1.9, 1.62, q), 0.86, 90, [0, 0, 1, CUT + 0.01]); word(ROW.approx, 0, YC + 1.08, lerp(-1.9, 1.62, q2), 0.47, 90, [0, 0, 1, CUT + 0.01]);
   }
   CUE.shots.forEach((c, i) => { const z1 = i < 2 ? CUE.shots[i + 1] - 0.2 : CUE.keep - 0.1; if (live(c, z1)) { const z = (i + 1) * G - lz; word(ROW.coffee + i, 0, top + 0.72 + rise(c, z1, 1.5), z * 0.6, i === 2 ? 0.95 : 1.05, 46, [0, 1, 0, top]); } });
   if (live(CUE.drop + 0.35, CUE.keep - 0.2)) word(ROW.note, 0.12, 0.34 + 0.7 * (spring(t, CUE.drop + 0.35, 2.3, 0.7) - 1 - sm(P(t, CUE.keep - 0.2, CUE.keep + 0.1))), 1.1, 0.40, 46, [0, 1, 0, 0.015]);

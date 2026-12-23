@@ -43,36 +43,33 @@ film's own clock are ours.
 
 The median photo is shorter (1/100 s). A sum depends on the mean, not on the median, so the mean is used.
 
-## Voice: yes, and why
+## Sound: no voice
 
-The film is an argument with one step that has to be heard: a photo is a length of time. A voice carries that step while
-the eye follows the object. The voice also does something a caption cannot: it counts seconds 18 and 19 aloud on the real
-seconds, and then second 20 is silence. One take of the approved voice (`audio/vo/a.wav`), cut between sentences by
-`audio/cut-voice.mjs`, never stretched. 42 words.
-
-> الف صوره من جوالك، وقتها كله اقصر من هالفيديو. الصوره الوحده تمسك حوالي واحد على خمسين من الثانيه.
-> وبين صوره وصوره؟ ايام. شيل الايام، وصف الصور ورا بعض. المجموع؟ عشرين ثانيه بس. وانت الحين هنا.
-> ثمنطعش. تسعطعش. خلصت صورك. والباقي؟ عشته انت.
+The film had a voice until 2026-12-23. The owner rejected it, and the picture and the words on screen already carry the
+argument. The score is written for the film without it (`audio/score.mjs`): two-step garage at 132 BPM, B flat minor to
+D flat major, marimba and clav. Every visible move has one hit on its frame. Seconds 17, 18 and 19 are struck on the real
+second and climb the chord (D flat, F, A flat). The next step is due at second 20.0, and there is silence instead. The
+chord closes on the name at the end.
 
 ## Beat by beat (132 BPM, 11 beats = 5.0 s)
 
-| Time | Beat | Picture | On screen | Voice |
+| Time | Beat | Picture | On screen | Sound |
 |---|---|---|---|---|
-| 0.00 | 0 | The phone moves through time; behind it a person's movement stands as a white body, cut by green photos | ١٠٠٠ صورة / أقصر من هالفيديو | Line 1 |
-| 3.18 | 7 | Click. Time stops, the phone lifts off and leaves the photo standing | | Line 2 |
-| 5.11 | 11.25 | The camera is at the side: the photo is only a line. The words slide out of it | حوالي / ١⁄٥٠ ثانية | «واحد على خمسين…» |
-| 6.82 | 15 | The phone lands, time runs again | المسافات للتوضيح | «وبين صوره وصوره؟ ايام» |
-| 7.73, 8.64, 9.55 | 17, 19, 21 | Three more photos | قهوة / سفرة / وقهوة بعد | |
-| 10.23 | 22.5 | The phone stops | خل الصور بس | «شيل الايام…» |
-| 11.14 | 24.5 | It runs back through life and keeps only the slices | the count, to ١٠٠٠ | |
-| 14.09 | 31 | The thousandth. Silence | | «المجموع؟» |
-| 15.00 | 33 | The number lands on the stack at second 15 | كلها حوالي ٢٠ ثانية | «عشرين ثانيه بس» |
-| 16.82 | 37 | The phone is at second 16.8 of the stack and moves at real speed | إحنا الحين هنا | «وانت الحين هنا» |
-| 18, 19 | | Two real seconds | the phone's clock | «ثمنطعش»، «تسعطعش» |
-| 20.00 | 44 | The last photo passes. Half a second of silence. The film goes on | خلصت صورك (20.57) | «خلصت صورك» |
-| 21.82 | 48 | An empty screen | والباقي؟ | «والباقي؟» |
-| 22.50 | 49.5 | Life runs out of the phone, whole and green, pushes the photos away, and night becomes day | عشته. | «عشته انت» |
-| 23.98 | 52.75 | The figure on the screen becomes the mark | FortuneCode | |
+| 0.00 | 0 | The phone moves through time; behind it a person's movement stands as a white body, cut by green photos | ١٠٠٠ صورة / أقصر من هالفيديو | The full groove from the first frame |
+| 3.18 | 7 | Click. Time stops, the phone lifts off and leaves the photo standing | | A breath, the shutter; the band stops like a tape. A slow soft kick and a kalimba stay |
+| 5.11 | 11.25 | The camera is at the side: the photo is only a line. The words slide out of it | الصورة حوالي / ١⁄٥٠ ثانية | One hit for each word, then a build |
+| 6.82 | 15 | The phone lands, time runs again | المسافات للتوضيح | The band drops back in |
+| 7.73, 8.64, 9.55 | 17, 19, 21 | Three more photos | قهوة / سفرة / وقهوة بعد | A shutter for each, higher every time |
+| 10.23 | 22.5 | The phone stops | خل الصور بس | A switch; the marimba alone |
+| 11.14 | 24.5 | It runs back through life and keeps only the slices | the count, to ١٠٠٠ | Cards clack faster and faster, the band at its fullest |
+| 14.09 | 31 | The thousandth | | A slam, then 0.4 s of nothing |
+| 14.50, 15.00 | 31.9, 33 | The number lands on the stack at second 15 | كلها حوالي ٢٠ ثانية | A short pick-up, then the biggest hit |
+| 16.82 | 37 | The phone is at second 16.8 of the stack and moves at real speed | إحنا الحين هنا | A lock, and the groove again |
+| 17, 18, 19 | | Real seconds | the phone's clock | Three strikes that climb the chord |
+| 20.00 | 44 | The last photo passes. The film goes on | خلصت صورك (20.57) | Silence for half a second, then a piano alone |
+| 21.82 | 48 | An empty screen | والباقي؟ | The piano asks, upwards |
+| 22.50 | 49.5 | Life runs out of the phone, whole and green, pushes the photos away, and night becomes day | عشته. | The band returns in the major |
+| 23.98 | 52.75 | The figure on the screen becomes the mark | FortuneCode | The chord closes on the name |
 
 The surprise comes in two steps: the sum at second 15 (58 %) and the empty screen at second 20 (77 %). The end asks for a
 second watch, because now the viewer knows what the green stack was.

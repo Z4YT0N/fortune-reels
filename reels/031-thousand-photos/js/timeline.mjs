@@ -26,7 +26,7 @@ export const CUE = {
   sum: b(33), //         second 15: "about 20 seconds"
   zip: b(35.5), //       the phone runs to where the film is now
   now: b(37), //         ...and from here it moves at real time along the stack
-  secs: [18, 19, 20], // real seconds: two are counted aloud, the third is silence
+  secs: [18, 19, 20], // real seconds: two are struck, the third is silence
   over: b(44), //        second 20.0: the photos are finished, the film is not
   overWord: b(45.25),
   rest: b(48), //        "and the rest?"
@@ -35,7 +35,5 @@ export const CUE = {
   mark: b(52.75), //     the figure becomes the mark
   word: b(53.5),
 };
-// Where each sentence of the voice starts (audio/vo/line-*.wav, cut by audio/cut-voice.mjs).
-export const VOICE = { hook: 0.05, photo: 3.40, between: 6.98, strip: 10.33, total: 14.22, twenty: b(33) - 0.02, here: 16.72, n18: 17.98, n19: 18.98, over: b(45.25) + 0.02, rest: b(48) + 0.01, lived: b(50.25) - 0.02 };
 export const COVERS = [b(13), b(33.8), b(41)];
 export const LOOP = false;

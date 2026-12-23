@@ -8,7 +8,7 @@ process.chdir(path.join(path.dirname(fileURLToPath(import.meta.url)), '..')); co
 const ff = (...a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status) process.exit(1); };
 const parts = fs.readdirSync('out').filter((f) => f.startsWith(pre) && f.endsWith('.mp4')).sort(); if (!parts.length) throw new Error('no parts');
 fs.mkdirSync('.cache', { recursive: true }); fs.writeFileSync('.cache/parts.txt', parts.map((f) => `file '../out/${f}'`).join('\n'));
-const TAG = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-threads', '3']; const len = ['-frames:v', String(Math.round(DURATION * FPS))];
+const TAG = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0', '-movflags', '+faststart', '-threads', '3']; const len = ['-frames:v', String(Math.round(DURATION * FPS))];
 const src = ['-f', 'concat', '-safe', '0', '-i', '.cache/parts.txt'];
 await encodeAac('out/music.wav', '.cache/music.m4a'); const mux = ['-i', '.cache/music.m4a', '-map', '0:v', '-map', '1:a', '-c:a', 'copy'];
 const x264 = (crf, max) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', max, '-bufsize', '24M', '-pix_fmt', 'yuv420p'];

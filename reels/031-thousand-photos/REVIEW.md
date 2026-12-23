@@ -41,7 +41,7 @@
 |---|---|
 | The clock said «٣ ثانية» to «١٠ ثانية»; three to ten take the plural in Arabic | It says «الثانية ٣»: right for every number from 0 to 25. The word stands still and only the number changes. Checked at 0, 1, 3, 8, 10, 17, 19, 21 and 23 |
 
-## Final render (one, in two ranges) and the checks
+## Final render (one, in two ranges) and the checks (sound of that day: see round 5)
 
 - 780 frames at 1080 x 1920, 80 samples a pixel, 20 moments a frame. Looked at: 30 frames across the whole film, eight
   strips of 12 frames at the fast moments, and frames 0, 449, 706 and 779 large, all from the finished files.
@@ -51,6 +51,37 @@
 - Sound print: nearest is 025 at 0.73, under the limit of 0.75. The groove is different (0.26); the key at the end and
   the tempo are close.
 - Speech-to-text heard every word of the voice. Nobody has listened to the accent or the mix yet.
+
+## Round 5: the owner rejected the voice
+
+| Seen | Fixed |
+|---|---|
+| The voice is out | New score, no ducking, no held-back music. The groove runs from the first second. The voice files stay in `audio/vo`, unused |
+| Seconds 18 and 19 were spoken | Three strikes at 17, 18 and 19 climb the chord; the step due at 20.0 is silence |
+| Holes where a sentence was: 3.4 to 6.8, 10.3 to 11.1, 14.1 to 15.0, 20.6 to 22.5 | A soft kick, a kalimba and a build; the marimba alone; a pick-up into the number; a piano |
+| Moves without a sound: the words that leave, the note, the counter, «إحنا الحين هنا», the darkening stack | One recorded hit each |
+| The shutter was not louder than the bar before it | A breath of 0.07 s before it: it now rises by 12 dB. The thousandth card has the same breath |
+| Second 20 was not silent, a reverb tail filled it | The reverb closes too: below -38 dB from 20.10 to 20.55 |
+| The music was close to 025 (0.73) | New key, marimba and clav for the organ, shaker and conga: 0.57 (groove 0.21, timbre 0.62 where it was 1.00) |
+
+- The picture was not touched: the video stream is a copy with the same MD5, in the master and in the web file.
+- `tools/qa.mjs` and `tools/audio-check.mjs`: no failures, no warnings. -14.1 LUFS, true peak -1.2 dBTP in both files.
+- Measured and looked at (spectrogram, level before and after every cue), not listened to.
+- Read without a voice on 24 frames. One step lost its subject: at 4.8 to 6.8 s the screen says «حوالي ١/٥٠ ثانية» and no
+  word says that this is one photo. Fixed in round 6.
+
+## Round 6: «الصورة حوالي», frames 145 to 203
+
+| Seen | Fixed |
+|---|---|
+| «حوالي ١/٥٠ ثانية» did not say what lasts that long | «الصورة حوالي», as wide as the fraction under it: both lines settle between x 90 and 701. At the overshoot of the slide the left edge touches 60 for two frames (157, 158) |
+| «حوالي» was switched on at 5.06 s, when it was already 80 % out, so it appeared and did not slide | It is drawn from 4.80 s: it comes out of the photo at frame 146, on its sound |
+| Two of the three colour tags were empty in both files | bt709 for matrix, primaries and transfer |
+
+- 59 frames rendered at 1080 x 1920, 80 samples a pixel, 20 moments a frame, and joined by `tools/splice.mjs`. The parts of the
+  first render were gone, so the join was made in the finished files. Master: frames 0 to 143 and 210 to 779 are the same
+  bits as before. Web: 0 to 144 and 438 to 779. The frames between were encoded with the settings of `finish.mjs`.
+- Frames 144, 145 and 201 to 204 compared with the old ones side by side: no step at either end.
 
 ## Left as it is
 

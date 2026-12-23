@@ -352,9 +352,12 @@ export function render(file, o = {}) {
   const eqR = (o.eq || []).map((e) => biquad(e.type || 'peak', e.f, e.g ?? 0, e.q ?? 0.8));
   const mono = o.monoBass ?? 120;
   const glue = o.glue ?? 0.3;
+  // o.cutTails [[t0, t1], ...]: the reverb and delay returns close over 0.1 s, so a silence is really silent
+  const wet = (t) => { for (const [t0, t1] of o.cutTails || []) if (t > t0 && t < t1) return Math.max(0, 1 - (t - t0) / 0.1); return 1; };
   for (let i = 0; i < n; i++) {
-    let l = mixL[i] + vL[i] * vg + dL[i] * dg;
-    let r = mixR[i] + vR[i] * vg + dR[i] * dg;
+    const w = wet(i / SR);
+    let l = mixL[i] + (vL[i] * vg + dL[i] * dg) * w;
+    let r = mixR[i] + (vR[i] * vg + dR[i] * dg) * w;
     l = hpL(l, 25, 0.707).hp; r = hpR(r, 25, 0.707).hp;
     if (mono) { const m = (l + r) / 2; const s = sideHp((l - r) / 2, mono, 0.707).hp; l = m + s; r = m - s; }
     for (const f of eqL) l = f(l);

@@ -1,6 +1,6 @@
 # Sources
 
-Every fact on screen or in the voice, with what was read. Checked 2026-12-22.
+Every fact on screen, with what was read. Checked 2026-12-22.
 
 ## 1. A phone photo holds about 1/50 of a second (as an average)
 
