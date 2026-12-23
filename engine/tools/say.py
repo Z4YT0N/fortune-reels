@@ -1,14 +1,22 @@
 """Voice-over for a code-driven film (reels/019 onwards): one ElevenLabs take, word times, and a check of what was said.
-  python engine/tools/say.py <text.txt> <reel folder> [take name]
+  python engine/tools/say.py <text.txt> <reel folder> [take name] [--voice fahad|layan]
 Writes <reel>/audio/vo/<take>.wav (48 kHz, for sample() in score.mjs), .mp3, .json ([word, start, end] in seconds)
 and .heard.txt (what speech-to-text heard, with the differences). Plain Gulf text, no tashkeel, numbers as spoken words.
+Voices: the two the owner picked from six samples on 2026-12-23, fahad (man, default) and layan (woman). He rejected the old clone.
+Spell words correctly (صورة, أقصر, ثانية; not صوره, اقصر, ثانيه): the accepted samples were written that way.
 Each reel may send 5,000 characters in all; the count is kept in audio/vo/used.txt. Never stretch a take above x1.05.
 Speech-to-text proves the words, not the accent: say so in the report, only the owner's ear can pass it."""
 import base64, difflib, json, os, re, subprocess, sys, urllib.error, urllib.request, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import die, secret
 
-VOICE, MODEL, LIMIT = 'hKxOF1e0PGHjtctJDcOl', 'eleven_v3', 5000
+VOICES, MODEL, LIMIT = {'fahad': 'YCN2uLvOoKxKJtRmeub3', 'layan': 'gVzwmdZzRgBrNjXaTmi5'}, 'eleven_v3', 5000
+who = 'fahad'
+if '--voice' in sys.argv:
+    i = sys.argv.index('--voice'); who = (sys.argv[i + 1:i + 2] or [''])[0]; del sys.argv[i:i + 2]
+if who not in VOICES:
+    die('voice: fahad or layan')
+VOICE = VOICES[who]
 if len(sys.argv) < 3:
     die(__doc__)
 text = open(sys.argv[1], encoding='utf-8').read().strip()
@@ -34,7 +42,7 @@ def post(url, data, ctype):
 
 
 r = post(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_192',
-         json.dumps({'text': text, 'model_id': MODEL, 'voice_settings': {'stability': 0.5}}).encode(), 'application/json')
+         json.dumps({'text': text, 'model_id': MODEL, 'language_code': 'ar', 'voice_settings': {'stability': 0.5}}).encode(), 'application/json')
 open(ledger, 'w').write(str(used + len(text)))
 open(base + '.mp3', 'wb').write(base64.b64decode(r['audio_base64']))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base + '.mp3', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', base + '.wav'], check=True)
@@ -55,4 +63,4 @@ norm = lambda s: [w for w in (re.sub(r'[^\w]', '', x) for x in re.sub(r'\[[^\]]*
 A, H = norm(text), norm(heard)
 diff = [f'{op}: script={A[i:j]} heard={H[k:m]}' for op, i, j, k, m in difflib.SequenceMatcher(None, A, H).get_opcodes() if op != 'equal']
 open(base + '.heard.txt', 'w', encoding='utf-8').write(heard + '\n\n' + ('\n'.join(diff) or 'MATCH'))
-print(f'{take}: {words[-1][2]:.2f} s, {len(words)} words, {len(words) / words[-1][2]:.2f} words/s, {len(diff)} differences, {used + len(text)}/{LIMIT} characters used')
+print(f'{take} ({who}): {words[-1][2]:.2f} s, {len(words)} words, {len(words) / words[-1][2]:.2f} words/s, {len(diff)} differences, {used + len(text)}/{LIMIT} characters used')
