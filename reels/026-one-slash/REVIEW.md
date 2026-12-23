@@ -67,3 +67,16 @@ Cause: the far rows are 3 to 9 pixels apart, so the pixels sample them like a co
 | Faint level bands at 7 s, found in the first chunks of the full render (17th overtone of the rows) | Finer choice of the shift and 96 drawings a frame while the story is written. All chunks rendered again |
 | Bright single dots at 4.4 s came from bevels thinner than a pixel | Bevels are drawn only where they are wider than about 2 pixels |
 | Faint bands in the dark background | A still grain of half a level |
+
+## Final file
+
+Checked on the delivered files, first and last frame included.
+
+- `out/fc-one-slash.mp4`: 1080x1920, 30 fps, 820 frames, 27.33 s, 153 MB. `out/fc-one-slash-web.mp4`: 12.5 MB.
+- QA: no failures, 2 warnings. Sound check on the web copy: no failures, 1 warning. -14.2 LUFS, true peak -1.3 dBTP.
+- Warning "dynamics": the voice runs over most scenes and levels them. Accepted.
+- Warning "pops" at 19.80 s: the fast rewind. The camera crosses the whole field in a few frames, so neighbours differ. Looked at the strip: no stray frame. Accepted.
+- Rings: web copy looked at from 4 to 6 s and 13 to 14.2 s at 300 to 360 px wide, and single frames at full size. No rings or crawling lines at phone size. At full size a very faint weave is left at 13.5 s.
+- The first full renders stopped. Cause: Node's WebSocket drops a compressed message over 4 MB, and the rewind frames are larger. The socket in `tools/capture.mjs` was replaced. The last run finished without a failed chunk.
+
+Known weak points: the bottoms of the bars in the hook end at y 1512, below the safe line at 1440 (all words are inside). The accent is not verified until the owner listens.

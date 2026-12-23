@@ -29,7 +29,7 @@ Half-size draft, 540×960, 3.0 Mbps:
 - Sharpness is just outside chance: the codec leaves her 4.5 % sharper than the ground on average (8.3 % at worst). Brightness differs by 0.3 % on average (3.0 % at worst). In encoded frames 40, 110 and 280 no cat could be seen by eye.
 - The difference between two encoded frames draws a clean cat, ears, tail and paw included.
 
-The numbers for the master, the web file and a harsh copy are in "Final file" below.
+This is the draft. The numbers for the master, the web file and a harsh copy are in "Final file" below.
 
 ## Cold-eye test
 
@@ -65,8 +65,34 @@ The numbers for the master, the web file and a harsh copy are in "Final file" be
 ## Technical faults found on the way
 
 - **Colour.** The chunks are written in BT.601 and were not tagged. Phones read HD video as BT.709, and the brand green (0, 219, 51) then shows as (0, 187, 47). `tools/render.mjs` in this folder now converts and tags BT.709; measured after it: (0, 217, 49). The other reels use the same code and probably have the same shift; they were not touched.
-- **The render that died at 5–6 s.** Not the picture: one DevTools message over 4 MB closes Node's socket.
+- **The render that died at 5–6 s.** Not the picture: one DevTools message over 4 MB closes Node's socket. `tools/capture.mjs` here asks for a normal PNG, which holds the same pixels in less.
+
+- **A tint in the still frames.** The first master failed the film's own test: the codec left a colour of about one level out of 255 where dots had moved, a faint yellowish patch where she hides. The brightness test could not see it, the eye did. Near-grey is now made exactly grey before encoding. After it, in frames where the green glow is far from her, her colour equals the flat grey of the field, and no patch can be seen (`tools/chroma_test.py`).
+- **The web file's sound** peaked at −0.4 dBTP after a second AAC encode. It now carries the master's stream: −1.3 dBTP.
 
 ## Final file
 
-To be filled from the master.
+| | Master | Web | Harsh copy (test only) |
+|---|---|---|---|
+| Size | 1080×1920, 48.1 MB | 1080×1920, 13.8 MB | 720×1280, 4.3 MB |
+| Video rate | 15 Mbps | 4.1 Mbps | about 1.4 Mbps |
+| Still, brightness AUC (0.50 = invisible) | 0.48 | 0.50 | 0.55 |
+| Still, contrast AUC | 0.46 | 0.43 | 0.30 |
+| Still, sharpness AUC | 0.64 | 0.74 | 0.53 |
+| She is sharper than the ground by | 4.1 % | 7.5 % | 1.2 % |
+| Motion AUC (1.00 = she is plain) | 0.97 | 0.97 | 0.97 |
+
+- A cat-shaped mask laid beside her gives 0.25–0.65 by chance. Sharpness is therefore a real trace in the master and the web file, not chance. Paused frames 30, 110, 262 and 330 of the web file were opened: no cat can be seen. The eye that looked knew where she was.
+- Contrast 0.30 in the harsh copy means her area is 2 % softer; seen in frame 110 of that copy: nothing.
+- No platform has recompressed the film yet. The harsh copy stands in for that.
+
+**QA** (`tools/qa.mjs`): master no failures, one warning; web no failures, no warnings. The warning is "almost black, 22.90–23.60 s": the logo is small on the dark ground there. It is on the screen, so it stays.
+**Sound** (`tools/audio-check.mjs`): −14.1 LUFS, −1.2 dBTP in the WAV, −1.3 in the files; no failures or warnings. Nearest earlier film: 020 at 0.73 (limit 0.75).
+**Seen in the final files:** the QA sheet of the master (24 frames), and 19 full-size frames of the web file. Twelve were cut before the colour fix; seven after it (0, 30, 110, 262, 330, 517, 749), the first and the last among them.
+**Cover:** `out/covers/fc-qatwa-dots-cover.png`, the cat with her eyes open.
+
+## Weak points
+
+1. For 15 seconds the thumbnail and every paused frame are noise. Someone who scrolls past without a second's look may take it for a broken picture; the sentence and the cover have to do that work.
+2. «الشاشة نقاط بس» is built of dots and is thinner than the other sentences. It is on the screen for about a second and is the one line that may be missed on a small phone.
+3. The score is close to 020 (0.73 of 0.75), and nobody has heard it.

@@ -40,3 +40,19 @@
 | Seen | Fixed |
 |---|---|
 | The clock said «٣ ثانية» to «١٠ ثانية»; three to ten take the plural in Arabic | It says «الثانية ٣»: right for every number from 0 to 25. The word stands still and only the number changes. Checked at 0, 1, 3, 8, 10, 17, 19, 21 and 23 |
+
+## Final render (one, in two ranges) and the checks
+
+- 780 frames at 1080 x 1920, 80 samples a pixel, 20 moments a frame. Looked at: 30 frames across the whole film, eight
+  strips of 12 frames at the fast moments, and frames 0, 449, 706 and 779 large, all from the finished files.
+- `tools/qa.mjs` on the master: no failures, no warnings. 26.00 s, -14.1 LUFS, true peak -1.1 dBTP.
+- `tools/audio-check.mjs`: no failures, no warnings. The voice is about 7 to 14 dB above the rest in every line that has
+  music under it, measured above 150 Hz.
+- Sound print: nearest is 025 at 0.73, under the limit of 0.75. The groove is different (0.26); the key at the end and
+  the tempo are close.
+- Speech-to-text heard every word of the voice. Nobody has listened to the accent or the mix yet.
+
+## Left as it is
+
+- For one frame at 14.9 s the leaving «١٠٠٠» crosses the arriving «كلها حوالي».
+- «المسافات للتوضيح» is small and on screen for three seconds.

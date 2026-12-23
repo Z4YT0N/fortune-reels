@@ -1,1 +1,0 @@
-import fs from 'node:fs'; const I = JSON.parse(fs.readFileSync('../../assets/sfx-library/index.json', 'utf8')); const A = Array.isArray(I) ? I : I.sounds; console.log(A.filter((x) => /sfx-kit\/(cinematic|impact|crash|debris|glass|foley-(wood|stone|heavy|door))/.test(x.id)).map((x) => `${x.id.slice(8)}(${(x.dur ?? x.duration ?? 0).toFixed?.(1)})`).join(' '));

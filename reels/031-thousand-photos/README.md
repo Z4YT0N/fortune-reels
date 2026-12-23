@@ -28,7 +28,7 @@ node audio/score.mjs out/music.wav --report
 node tools/gl-render.mjs sheet 0 26 48 --scale .2 --spp 12
 node tools/gl-render.mjs film --range 0-390 --out out/part-1.mp4 --spp 80 --slices 20
 node tools/gl-render.mjs film --range 390-780 --out out/part-2.mp4 --spp 80 --slices 20
-node tools/finish.mjs
+node tools/finish.mjs                 # every out/part-*.mp4, in order
 node tools/qa.mjs out/fc-thousand-photos.mp4 && node tools/audio-check.mjs
 ```
 

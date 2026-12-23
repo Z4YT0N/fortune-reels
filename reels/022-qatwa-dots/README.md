@@ -13,6 +13,8 @@ A field of still dots. Some of them hang on a cat, so she can be seen only while
 | `tools/clay.mjs` | Quick look at the cat's poses without a browser |
 | `tools/still_test.py` | Do the dots give her away in one frame? (before encoding) |
 | `tools/effect_test.py` | The same question, asked of the encoded file, and whether motion shows her |
+| `tools/chroma_test.py` | The same question for colour: does the codec tint her? |
+| `tools/final.sh` | Master, QA, web file, and a harsh copy to test on |
 
 ## Render
 From this folder. `S=../../engine/tools/slot.sh`
@@ -20,7 +22,7 @@ From this folder. `S=../../engine/tools/slot.sh`
 bash $S look node tools/bake.mjs                      # first, and after any change to js/cat.mjs or js/timeline.mjs
 bash $S look node audio/score.mjs out/music.wav
 bash $S render node tools/render.mjs --draft --jobs 2
-bash $S render node tools/render.mjs --jobs 2 --sub 1 --grain 0
+bash $S render bash tools/final.sh                    # --skip-frames: only the encodes, from the finished chunks
 ```
 `--sub 1`: the page blurs the solid things itself; the dots must stay sharp, or a paused frame would show her. `--grain 0`: grain would only cost bits and hide nothing.
 

@@ -1,6 +1,6 @@
-// node tools/render.mjs still 7.5b 10b --scale .5 --spp 64      frames to out/still/*.png (times in seconds, or beats with b)
-// node tools/render.mjs sheet 0b 46b 24 --scale .3              a contact sheet, out/sheet.png (from, to, count; any other number of times is a plain list)
-// node tools/render.mjs film --spp 96 [--range 0-300] [--scale 1]   out/film.mp4 (picture only)
+// node tools/gl-render.mjs still 7.5b 10b --scale .5 --spp 64      frames to out/still/*.png (times in seconds, or beats with b)
+// node tools/gl-render.mjs sheet 0b 46b 24 --scale .3              a contact sheet, out/sheet.png (from, to, count; any other number of times is a plain list)
+// node tools/gl-render.mjs film --spp 96 [--range 0-300] [--scale 1]   out/film.mp4 (picture only)
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import { FPS, BEAT, DURATION, WIDTH, HEIGHT } from '../js/timeline.mjs';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))); const argv = process.argv.slice(2); const mode = argv.shift();
