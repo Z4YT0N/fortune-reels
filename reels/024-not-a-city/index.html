@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>هذي مو مدينة</title>
+<style>@font-face{font-family:Plex;font-weight:500;src:url(assets/fonts/IBMPlexSansArabic-Medium.ttf)}@font-face{font-family:Plex;font-weight:600;src:url(assets/fonts/IBMPlexSansArabic-SemiBold.ttf)}@font-face{font-family:Plex;font-weight:700;src:url(assets/fonts/IBMPlexSansArabic-Bold.ttf)}html,body{margin:0;background:#121416}canvas{display:block;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { boot } from './js/gl.js'; import { FPS, DURATION } from './js/timeline.mjs';
+const q = new URLSearchParams(location.search);
+try {
+  const R = await boot(document.getElementById('c'), Number(q.get('scale') || 1)); window.R = R;
+  window.shoot = async (f, o, id) => { const t = performance.now(); await R.render(f, o); const p = R.pixels(); const r = await fetch(`/frame?id=${id}`, { method: 'POST', body: p }); if (!r.ok) throw new Error('frame not taken'); return Math.round(performance.now() - t); };
+  window.__lint = []; window.__render = (t, f) => R.render(f ?? Math.round(t * FPS), { spp: Number(q.get('spp') || 16) });
+  window.__ready = true;
+  if (q.has('play')) { const t0 = performance.now(); const go = async () => { await R.render(Math.floor(((performance.now() - t0) / 1000 * FPS) % (DURATION * FPS)), { spp: 4 }); requestAnimationFrame(go); }; go(); }
+} catch (e) { window.__fail = String(e.stack || e); console.error(window.__fail); }
+</script></html>
