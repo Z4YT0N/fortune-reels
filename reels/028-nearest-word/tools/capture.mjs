@@ -111,9 +111,9 @@ const TYPES = {
 };
 function serve() {
   const srv = http.createServer((req, res) => {
-    const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    const p = path.join(ROOT, u === '/' ? 'index.html' : u);
-    if (!p.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
+    let u; try { u = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end(); return; }
+    const p = path.join(ROOT, u === '/' ? 'index.html' : u); const rel = path.relative(ROOT, p);
+    if (req.headers.host !== `127.0.0.1:${srv.address().port}` || rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) { res.writeHead(403); res.end(); return; } // this project only, this machine only
     fs.readFile(p, (err, data) => {
       if (err) {
         if (!u.endsWith('favicon.ico')) console.error(`[server] 404 ${u}`);
