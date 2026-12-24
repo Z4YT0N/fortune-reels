@@ -1,0 +1,4 @@
+/* The client's fonts (brands/alumaman.json). */
+@font-face { font-family: 'Hero'; font-weight: 900; src: url(../assets/fonts/thmanyahserifdisplay-Black.otf) format('opentype'); }
+@font-face { font-family: 'Label'; font-weight: 700; src: url(../assets/fonts/thmanyahsans-Bold.otf) format('opentype'); }
+@font-face { font-family: 'Label'; font-weight: 500; src: url(../assets/fonts/thmanyahsans-Medium.otf) format('opentype'); }

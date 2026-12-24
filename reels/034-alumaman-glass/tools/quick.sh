@@ -1,0 +1,3 @@
+#!/bin/bash
+# contact sheet of single frames at low cost: look.sh out.png cols t1 t2 ...
+o=$1; c=$2; shift 2; rm -rf .cache/st; bash tools/look.sh "tools/capture.mjs still $* --query \"res=0.4&k=3&spp=5\" --out .cache/st" 2>&1 | grep -v "^E:\|slot" ; python tools/join.py $o $c 432 $(ls .cache/st/*.png)

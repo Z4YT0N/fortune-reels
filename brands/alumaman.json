@@ -37,7 +37,7 @@
     "@nozomaman"
   ],
   "cta": "احجز معاينة مجانية",
-  "voice": { "voice_id": "hKxOF1e0PGHjtctJDcOl", "model": "eleven_v3", "stability": 0.5 },
+  "voice": { "voice_id": "YCN2uLvOoKxKJtRmeub3", "model": "eleven_v3", "stability": 0.5 },
   "allowed_facts": [
     "ضمان مكتوب: ١٠ سنوات على الألمنيوم",
     "ضمان مكتوب: ٥ سنوات على الصبغ",

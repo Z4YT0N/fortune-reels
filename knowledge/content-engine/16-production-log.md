@@ -2,6 +2,14 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-24 · «الزجاج الغامق ما يعني غرفة أبرد» (034), for ألمنيوم نظم أمان
+- **Owner:** gave the client's 86-second video of seven still slides about choosing Guardian glass: «عاوز اعمل الفيديو ده تاني بس بطريقك لألمنيوم نظم امان… اعمل كل حاجه من جديد الاسكربت والموشنز وكل حاجه والصوت والانيميشن والساوند افكتس الخفيفه وكل حاجه».
+- **Piece:** 37.2 s, 1080x1920, 30 fps, one room, no cuts, voice Fahad. The first script on his six beats. The sun writes the words on the floor, aluminium slats turn the page, a heat camera shows that the darker glass lets in more heat (27 % against 22 %), the window opens into its layers.
+- **How:** a path tracer for one room with one window (`reels/034-alumaman-glass/js/gl.js`), textures from Flow (3 pictures, 0 credits), our own score.
+- **To check before publishing:** the four Guardian numbers (`SOURCES.md` there).
+- **Desktop:** `Desktop/alumaman/2026-12-24-glass/`. Sent to the owner only. Not published.
+- **Verdict:** pending.
+
 ## 2026-12-24 · «نفس الزر» (032), the Flow test
 - **Owner:** «عاوز نجرب نعمل فيديو موشن ونستخدم فيه اسيتس وصور نعملها ب flow… نشوف هيحسن النتايج اكتر ولا لا».
 - **Piece:** 22.5 s, 1080x1920, 30 fps, no cuts, no voice. «موافق» from 1985 to 2025: pressed a million times, never read. The camera falls into the fine print, and clause 47 makes whoever was sent the video pay for dinner. Two cuts with the same motion and sound: `art=flow` and `art=code`.
