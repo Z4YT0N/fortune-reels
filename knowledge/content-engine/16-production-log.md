@@ -8,7 +8,8 @@ Add a row for each finished piece. Newest batch at the top.
 - **My answer:** Flow is clearly better on materials, code on text, motion, exact colour and patterns. Use both. Details: `reels/032-same-button/REVIEW.md`.
 - **Cost:** 8 Flow pictures, 0 credits, through our server.
 - **Desktop:** `Desktop/flow-vs-code-2026-12-24/`. Sent to the owner only. Not published.
-- **Verdict:** pending.
+- **Verdict (2026-12-24):** «انا عندي تعليق بس ان كل الحاجات اللي انت ارسلتها عباره عن كرينج فالاسكريبت». It covers all films so far, not only this one. No objection to the picture.
+- **After it:** 033 `reels/033-button-no-script/`, 11.5 s, a loop. The same button and years with no script: the label, the year, the logo. Desktop: `Desktop/button-no-script-2026-12-24/`. Verdict: pending.
 
 ## 2026-12-22 · Ten viral films, ten makers (022 to 031)
 - **Owner:** «عاوز اعمل ١٠ ايجنتس كل واحد يدور علي فكره تڤايرل… وانيميشنز تكون جديدة عالعين», then «كل ايجنت يشتغل علي اوبس اكسترا هاي ويعمل بنفسه», «عادي نقلد بس بطريقتنا», «استخدم الفن لابس في الفويس اوفر لو محتاجة».

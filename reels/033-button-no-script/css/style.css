@@ -1,0 +1,6 @@
+/* One WebGL2 canvas holds the whole film (js/gl.js, js/scenes/film.js). */
+html, body { margin: 0; padding: 0; background: #121416; overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: #121416; }
+#stage canvas { position: absolute; left: 0; top: 0; display: block; }
+#debug { position: fixed; left: 10px; bottom: 8px; font: 600 40px/1 monospace; color: #0f0; z-index: 99; display: none; }
+body.debug #debug { display: block; }
