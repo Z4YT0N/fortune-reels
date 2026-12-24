@@ -1,6 +1,6 @@
 # 05. Script, hooks and packaging
 
-> **2026-12-24, above everything below:** the owner called the script of every film we sent (019 to 032) «كرينج». Default is no script at all: only the words that belong to the object. One plain sentence at most, approved by him as text first. Banned patterns with our own lines as examples: content-engine skill, `references/rules.md` §13.
+> **2026-12-24, above everything below:** the owner called the script of every film we sent (019 to 032) «كرينج». The same day he gave the structure to follow from now on: contrarian hook, real problem, consequence, one memorable line, solution, one-word comment. He approves the six lines as text before any picture is made. A film whose picture says everything may have no script. Full version and banned patterns: content-engine skill, `references/script-framework.md` and `references/rules.md` §13.
 
 The binding versions live in `rules/script.md`. This file gathers the sources and the full reasoning.
 
