@@ -2,6 +2,14 @@
 
 Add a row for each finished piece. Newest batch at the top.
 
+## 2026-12-24 · «نفس الزر» (032), the Flow test
+- **Owner:** «عاوز نجرب نعمل فيديو موشن ونستخدم فيه اسيتس وصور نعملها ب flow… نشوف هيحسن النتايج اكتر ولا لا».
+- **Piece:** 22.5 s, 1080x1920, 30 fps, no cuts, no voice. «موافق» from 1985 to 2025: pressed a million times, never read. The camera falls into the fine print, and clause 47 makes whoever was sent the video pay for dinner. Two cuts with the same motion and sound: `art=flow` and `art=code`.
+- **My answer:** Flow is clearly better on materials, code on text, motion, exact colour and patterns. Use both. Details: `reels/032-same-button/REVIEW.md`.
+- **Cost:** 8 Flow pictures, 0 credits, through our server.
+- **Desktop:** `Desktop/flow-vs-code-2026-12-24/`. Sent to the owner only. Not published.
+- **Verdict:** pending.
+
 ## 2026-12-22 · Ten viral films, ten makers (022 to 031)
 - **Owner:** «عاوز اعمل ١٠ ايجنتس كل واحد يدور علي فكره تڤايرل… وانيميشنز تكون جديدة عالعين», then «كل ايجنت يشتغل علي اوبس اكسترا هاي ويعمل بنفسه», «عادي نقلد بس بطريقتنا», «استخدم الفن لابس في الفويس اوفر لو محتاجة».
 - **How:** ten Opus agents, each on one territory: research, script, picture, sound, render. Brief and trend data: `motion-vault/viral-2026-12-22/`. I reviewed drafts and finals. No AI video.
